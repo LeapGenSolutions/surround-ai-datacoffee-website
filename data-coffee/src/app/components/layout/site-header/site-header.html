@@ -1,0 +1,25 @@
+<header class="site-header">
+	<div class="wrap nav">
+		<a class="brand" routerLink="/" href="/" aria-label="DataCoffee home" (click)="closeMenu()">
+			<span class="brand-mark"><img src="brand/leapgen-logo.png" alt="" aria-hidden="true"></span>
+			<span>DataCoffee</span>
+		</a>
+		<nav class="nav-links" id="primary-navigation" [class.is-open]="menuOpen()" aria-label="Main navigation">
+			<details class="product-menu">
+				<summary>Product</summary>
+				<div class="menu-panel">
+					<a routerLink="/" fragment="multi-model" href="/#multi-model" (click)="closeMenu()"><b>Multi-model chat</b><small>Work across your favorite models</small></a>
+					<a routerLink="/" fragment="documents" href="/#documents" (click)="closeMenu()"><b>Chat with documents</b><small>Answers grounded in your files</small></a>
+					<a routerLink="/" fragment="arena" href="/#arena" (click)="closeMenu()"><b>Model Arena</b><small>Compare responses side by side</small></a>
+					<a routerLink="/" fragment="workspaces" href="/#workspaces" (click)="closeMenu()"><b>Team workspaces</b><small>Share knowledge with your team</small></a>
+					<a routerLink="/" fragment="usage" href="/#usage" (click)="closeMenu()"><b>Usage dashboard</b><small>Keep an eye on tokens and spend</small></a>
+				</div>
+			</details>
+			<a routerLink="/" fragment="why" href="/#why" (click)="closeMenu()">Solutions</a>
+			<a routerLink="/" fragment="faq" href="/#faq" (click)="closeMenu()">Resources</a>
+			<a routerLink="/" fragment="company" href="/#company" (click)="closeMenu()">Company</a>
+		</nav>
+		<a class="button nav-cta" routerLink="/demo" href="/demo">Get a Demo <span aria-hidden="true">↗</span></a>
+		<button class="menu-toggle" type="button" aria-label="Toggle navigation" [attr.aria-expanded]="menuOpen()" aria-controls="primary-navigation" (click)="toggleMenu()"><span></span></button>
+	</div>
+</header>
