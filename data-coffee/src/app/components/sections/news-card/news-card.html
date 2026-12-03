@@ -1,0 +1,4 @@
+<article class="news-card enter">
+	<div class="news-image"><img [src]="article().image" [alt]="article().alt" loading="lazy"></div>
+	<div class="news-content"><span class="news-topic">{{ article().category }}</span><h3>{{ article().title }}</h3><a class="text-link" routerLink="/demo" href="/demo">Read More <span aria-hidden="true">→</span></a></div>
+</article>

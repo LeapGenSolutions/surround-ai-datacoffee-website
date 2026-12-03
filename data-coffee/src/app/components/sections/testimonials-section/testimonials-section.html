@@ -1,0 +1,10 @@
+<section class="testimonials" id="company">
+	<div class="wrap">
+		<div class="section-top enter"><div><p class="eyebrow">Good work travels</p><h2 class="section-heading">Built for better work, together.</h2></div><span class="placeholder-note">Customer stories coming soon</span></div>
+		<div class="quote-grid">
+			@for (quote of testimonials; track $index) {
+				<article class="quote-card enter"><div class="quote-logo"><span class="quote-logo-mark" [class.mint]="quote.tone === 'mint'" [class.coral]="quote.tone === 'coral'" [class.lime]="quote.tone === 'lime'">{{ quote.mark }}</span>{{ quote.company }}</div><blockquote>“{{ quote.quote }}”</blockquote><div class="quote-meta"><strong>{{ quote.name }}</strong> · {{ quote.role }}</div><a class="text-link" routerLink="/demo" href="/demo">Read More <span aria-hidden="true">→</span></a></article>
+			}
+		</div>
+	</div>
+</section>
