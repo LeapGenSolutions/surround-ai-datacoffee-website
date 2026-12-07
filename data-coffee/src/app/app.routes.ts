@@ -9,5 +9,13 @@ export const routes: Routes = [
 		path: 'demo',
 		loadComponent: () => import('./components/sections/demo-form/demo-form').then((page) => page.DemoForm),
 	},
+	{
+		path: 'signin',
+		loadComponent: () => import('./pages/sign-in-page/sign-in-page').then((page) => page.SignInPage),
+	},
+	{
+		path: 'signup',
+		loadComponent: () => import('./pages/sign-up-page/sign-up-page').then((page) => page.SignUpPage),
+	},
 	{ path: '**', redirectTo: '' },
 ];

@@ -18,8 +18,14 @@
 			<a routerLink="/" fragment="why" href="/#why" (click)="closeMenu()">Solutions</a>
 			<a routerLink="/" fragment="faq" href="/#faq" (click)="closeMenu()">Resources</a>
 			<a href="https://www.leapgen.ai/" (click)="closeMenu()">Company</a>
+			<a class="nav-auth-link" routerLink="/signin" href="/signin" (click)="closeMenu()">Sign In</a>
+			<a class="nav-auth-link nav-auth-signup" routerLink="/signup" href="/signup" (click)="closeMenu()">Sign Up</a>
 		</nav>
-		<a class="button nav-cta" routerLink="/demo" href="/demo">Get a Demo <span aria-hidden="true">↗</span></a>
+		<div class="nav-actions">
+			<a class="nav-signin" routerLink="/signin" href="/signin">Sign In</a>
+			<a class="nav-signup" routerLink="/signup" href="/signup">Sign Up</a>
+			<a class="button demo-cta nav-cta" routerLink="/demo" href="/demo">Get a Demo <span aria-hidden="true">↗</span></a>
+		</div>
 		<button class="menu-toggle" type="button" aria-label="Toggle navigation" [attr.aria-expanded]="menuOpen()" aria-controls="primary-navigation" (click)="toggleMenu()"><span></span></button>
 	</div>
 </header>

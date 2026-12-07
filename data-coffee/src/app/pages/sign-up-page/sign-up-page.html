@@ -1,0 +1,38 @@
+<main class="auth-page">
+  <section class="auth-layout" aria-labelledby="signup-title">
+    <div class="auth-copy">
+      <p class="eyebrow">Start together</p>
+      <h1 id="signup-title">Your team's AI work.<br><em>In one place.</em></h1>
+      <p>Create an account to begin bringing models, documents, and team context together.</p>
+      <div class="auth-visual" aria-hidden="true">
+        <div class="auth-window">
+          <div class="auth-window-bar"><span></span><span></span><span></span></div>
+          <div class="auth-window-body">
+            <div class="auth-sidebar"><i></i><i></i><i></i><i></i></div>
+            <div class="auth-chat"><div class="auth-bubble small"></div><div class="auth-bubble"></div><div class="auth-bubble short"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="auth-panel-wrap">
+      <div class="auth-panel">
+        <div class="auth-panel-heading">
+          <p class="eyebrow">Create account</p>
+          <h2>Get started with DataCoffee</h2>
+        </div>
+        <form #signUpForm="ngForm" (ngSubmit)="submit(signUpForm)" novalidate>
+          <div class="auth-field"><label for="signup-name">Full name</label><input id="signup-name" name="name" ngModel autocomplete="name" required maxlength="150" placeholder="Your name"></div>
+          <div class="auth-field"><label for="signup-email">Work email</label><input id="signup-email" name="email" ngModel type="email" autocomplete="email" required email maxlength="254" placeholder="you@company.com"></div>
+          <div class="auth-field"><label for="signup-company">Company</label><input id="signup-company" name="company" ngModel autocomplete="organization" required maxlength="200" placeholder="Company name"></div>
+          <div class="auth-field"><label for="signup-password">Password</label><input id="signup-password" name="password" ngModel type="password" autocomplete="new-password" required minlength="8" maxlength="128" placeholder="At least 8 characters"></div>
+          @if (notice()) {
+            <div class="auth-status" [class.error]="isError()" role="status" aria-live="polite">{{ notice() }}</div>
+          }
+          <button class="button auth-submit" type="submit" [disabled]="isSubmitting()">{{ isSubmitting() ? 'Creating account...' : 'Create Account' }} <span aria-hidden="true">→</span></button>
+        </form>
+        <p class="auth-switch">Already have an account? <a routerLink="/signin">Sign in</a></p>
+      </div>
+    </div>
+  </section>
+</main>
