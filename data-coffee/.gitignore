@@ -34,6 +34,7 @@ yarn-error.log
 .sass-cache/
 /connect.lock
 /coverage
+server/data/*.sqlite*
 /libpeerconnection.log
 testem.log
 /typings

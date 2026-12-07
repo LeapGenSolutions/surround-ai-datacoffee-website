@@ -3,13 +3,14 @@
   "version": "0.0.0",
   "scripts": {
     "ng": "ng",
-    "start": "node server/index.mjs",
+    "start": "node server/index.ts",
     "dev": "concurrently --kill-others --names api,web \"npm:dev:api\" \"npm:dev:web\"",
-    "dev:api": "node --watch server/index.mjs",
+    "dev:api": "node --watch server/index.ts",
     "dev:web": "ng serve --proxy-config proxy.conf.json",
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
-    "test": "ng test"
+    "test": "ng test",
+    "test:api": "node --test server/index.test.ts"
   },
   "private": true,
   "packageManager": "npm@11.21.3",

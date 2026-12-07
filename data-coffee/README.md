@@ -12,6 +12,8 @@ npm run dev
 
 Open `http://localhost:4200`. Angular proxies `/api` requests to Express on port 3100, leaving port 3000 available for the DataCoffee product app. The API health check is at `http://localhost:3100/api/health`.
 
+Demo form submissions are validated and stored in `server/data/datacoffee.sqlite` using Node's built-in SQLite support. Override the database file location with `DATABASE_PATH`.
+
 ## Build and serve
 
 ```bash
@@ -27,4 +29,6 @@ Page sections live in `src/app/components/sections`; the announcement, header, a
 
 ## Demo form
 
-The local API validates demo requests and returns an acknowledgement. It does not store or forward contact information; connect a CRM or persistence layer before using the form in production.
+The local API stores demo requests locally and does not forward contact information to a CRM or sales inbox. Protect and back up the SQLite file appropriately before collecting real customer data; add access-controlled lead-management and retention workflows before production use.
+
+Run the API tests with `npm run test:api`.
