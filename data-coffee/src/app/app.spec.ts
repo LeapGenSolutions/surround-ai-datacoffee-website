@@ -30,8 +30,11 @@ describe('App', () => {
 
     expect(compiled.querySelector('app-announcement-bar')).toBeTruthy();
     expect(compiled.querySelector('app-hero-section')).toBeTruthy();
+    expect(compiled.querySelector('app-workspace-model')).toBeTruthy();
     expect(compiled.querySelector('app-why-datacoffee')).toBeTruthy();
     expect(compiled.querySelector('app-how-it-works')).toBeTruthy();
+    expect(compiled.querySelector('app-agents-workflows')).toBeTruthy();
+    expect(compiled.querySelector('app-local-install')).toBeTruthy();
     expect(compiled.querySelector('app-product-faq')).toBeTruthy();
     expect(header).toBeTruthy();
     expect(footer).toBeTruthy();

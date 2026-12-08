@@ -1,13 +1,14 @@
 import { Component, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
-export type FeatureKind = 'multi-model' | 'documents' | 'arena' | 'workspaces';
+export type FeatureKind = 'multi-model' | 'documents' | 'arena';
 
 export interface FeatureCardData {
   id: string;
   kind: FeatureKind;
   title: string;
   description: string;
+  details: string[];
 }
 
 @Component({
