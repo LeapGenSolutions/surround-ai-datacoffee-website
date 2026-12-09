@@ -1,0 +1,13 @@
+.how-image {
+	width: 100%;
+	max-width: 900px;
+	height: auto;
+	border-radius: 16px;
+	box-shadow: 0 32px 64px -16px rgba(0, 0, 0, 0.3);
+}
+
+@media (max-width: 768px) {
+	.how-image {
+		max-width: 100%;
+	}
+}

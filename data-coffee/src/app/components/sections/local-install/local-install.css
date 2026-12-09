@@ -1,0 +1,13 @@
+.local-image {
+	width: 100%;
+	max-width: 520px;
+	height: auto;
+	border-radius: 12px;
+	box-shadow: 0 24px 48px -12px rgba(0, 0, 0, 0.25);
+}
+
+@media (max-width: 768px) {
+	.local-image {
+		max-width: 100%;
+	}
+}
