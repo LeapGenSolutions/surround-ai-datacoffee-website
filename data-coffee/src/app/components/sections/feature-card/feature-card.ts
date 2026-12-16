@@ -1,7 +1,7 @@
 import { Component, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
-export type FeatureKind = 'multi-model' | 'documents' | 'arena';
+export type FeatureKind = 'multi-model' | 'documents' | 'arena' | 'plugins' | 'context' | 'auth' | 'voice' | 'research' | 'rag' | 'efficiency' | 'enterprise' | 'security';
 
 export interface FeatureCardData {
   id: string;
