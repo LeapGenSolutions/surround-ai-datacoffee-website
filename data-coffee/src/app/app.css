@@ -82,15 +82,17 @@ h1 em { color: var(--green); font-style: normal; }
 .floating-stat strong { margin-top: 1px; font-family: var(--font-display); font-size: 19px; }
 .features { padding: 91px 0 96px; }
 .feature-head { margin-bottom: 34px; }
-.feature-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
-.feature-card { min-height: 375px; display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--line); border-radius: 5px; background: var(--white); }
-.feature-art { min-height: 205px; display: grid; place-items: center; overflow: hidden; background: #edf3ee; }
+.feature-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.feature-card { min-width: 0; }
+.feature-card { min-height: 0; display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--line); border-radius: 5px; background: var(--white); }
+.feature-art { min-height: 0; height: 180px; display: grid; place-items: center; overflow: hidden; background: #edf3ee; }
+.feature-image { width: 100%; height: 100%; object-fit: cover; display: block; }
 .docs-art { background: #f6f1e7; }
 .arena-art { background: #edf4f6; }
 .team-art { background: #f1f0e9; }
-.feature-info { display: flex; flex: 1; flex-direction: column; align-items: flex-start; padding: 22px 24px 20px; }
-.feature-info h3 { margin: 0; font-family: var(--font-display); font-size: 22px; font-weight: 600; }
-.feature-info p { max-width: 470px; margin: 8px 0 17px; color: var(--muted); font-size: 13px; }
+.feature-info { display: flex; flex: 1; flex-direction: column; align-items: flex-start; padding: 16px 18px 15px; }
+.feature-info h3 { margin: 0; font-family: var(--font-display); font-size: 18px; font-weight: 600; }
+.feature-info p { max-width: 470px; margin: 6px 0 10px; color: var(--muted); font-size: 12.5px; }
 .feature-info .text-link { margin-top: auto; font-size: 12px; }
 .why-section { padding: 82px 0; background: #f1f5ee; }
 .why-layout { display: grid; grid-template-columns: .8fr 1.2fr; align-items: start; gap: 74px; }
@@ -1080,7 +1082,7 @@ app-workspace-model,
 app-why-datacoffee,
 app-how-it-works,
 app-agents-workflows,
-app-local-install,
+app-model-value,
 app-features-section,
 app-usage-dashboard,
 app-product-faq,
@@ -1143,8 +1145,7 @@ app-site-footer {
 
 /* Workspace-first product sections */
 .workspace-section,
-.agents-section,
-.local-section {
+.agents-section {
   width: 100%;
   min-width: 0;
   padding: 82px 0;
@@ -1244,15 +1245,7 @@ app-site-footer {
 .workspace-global-mark { color: #87317e; font-weight: 700; }
 
 .feature-head { max-width: 760px; }
-.feature-details {
-  display: grid;
-  gap: 7px;
-  margin: 2px 0 16px;
-  padding-left: 17px;
-  color: #685c76;
-  font-size: 12px;
-}
-.feature-details li::marker { color: #87317e; }
+.feature-details { display: none; }
 .feature-info .text-link { margin-top: auto; }
 
 .agents-section { background: #f3edf7; }

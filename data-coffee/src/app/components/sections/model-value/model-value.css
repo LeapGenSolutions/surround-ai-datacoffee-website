@@ -1,0 +1,28 @@
+.model-value {
+  padding: 80px 0;
+  background: linear-gradient(180deg, var(--bg) 0%, color-mix(in srgb, var(--alpha) 3%, var(--bg)) 100%);
+}
+
+.model-value-visual {
+  width: 100%;
+  max-width: 1000px;
+  margin-inline: auto;
+}
+
+.model-value-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-lg);
+}
+
+@media (max-width: 900px) {
+  .model-value {
+    padding: 56px 0;
+  }
+
+  .model-value-image {
+    border-radius: var(--radius-lg);
+  }
+}

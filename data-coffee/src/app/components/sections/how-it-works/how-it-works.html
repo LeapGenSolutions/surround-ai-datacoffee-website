@@ -3,9 +3,18 @@
     <div class="how-heading">
       <p class="eyebrow">A simple place to start</p>
       <h2 class="section-heading">Start with a workspace. Build from there.</h2>
+      <a class="how-toggle" [routerLink]="detailHref" [queryParams]="expanded() ? null : { open: '1' }">
+        {{ expanded() ? 'Hide workflow detail' : 'Workflow detail' }}
+        <span aria-hidden="true">{{ expanded() ? '↑' : '↓' }}</span>
+      </a>
+      @if (expanded()) {
+        <p class="how-detail">Turn a repeatable idea into a workflow. Build enterprise copilots with skills, connectors, and knowledge graphs.</p>
+      }
     </div>
-    <div class="how-visual" aria-label="Workspace build illustration">
-      <img class="how-image" src="/workspace-build.png" alt="Start with a workspace, build from there" />
+    <div class="how-visual">
+      <video class="how-video" autoplay loop muted playsinline src="/product-animation.mp4">
+        Your browser does not support the video tag.
+      </video>
     </div>
   </div>
 </section>

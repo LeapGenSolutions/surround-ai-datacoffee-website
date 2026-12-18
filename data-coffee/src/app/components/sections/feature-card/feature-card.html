@@ -1,9 +1,15 @@
 <article class="feature-card enter" [id]="feature().id">
 	<div class="feature-art" [class.docs-art]="feature().kind === 'documents'" [class.arena-art]="feature().kind === 'arena'" aria-hidden="true">
 		@switch (feature().kind) {
-			@case ('multi-model') { <div class="model-stack"><div class="model-tile"><span class="model-icon coral-icon">✳</span>GPT</div><div class="model-tile"><span class="model-icon blue-icon">◉</span>Claude</div><div class="model-tile"><span class="model-icon lime-icon">✦</span>Gemini</div><div class="model-tile"><span class="model-icon lilac-icon">◈</span>Llama</div><div class="model-tile"><span class="model-icon gold-icon">⌘</span>More models</div><div class="model-tile add-model"><span class="model-icon">+</span>Add model</div></div> }
-			@case ('documents') { <div class="doc-visual"><div class="doc-list"><div class="doc-row"><span class="doc-type pdf">PDF</span>Research brief</div><div class="doc-row"><span class="doc-type sheet">XLS</span>Q4 feedback</div><div class="doc-row"><span class="doc-type slides">PPT</span>Launch plan</div></div><div class="doc-answer"><b>Ask your documents</b><span>What changed in the latest customer feedback?</span><i></i><i></i><i class="short"></i><small>2 source files</small></div></div> }
-			@case ('arena') { <div class="arena-visual"><p class="arena-prompt">“Explain the key trade-offs in this launch plan.”</p><div class="arena-columns"><div class="arena-answer"><header><span>GPT-4o</span><b>A−</b></header><i></i><i></i><i class="short"></i></div><div class="arena-answer"><header><span>Claude</span><b>A</b></header><i></i><i class="short"></i><i></i></div></div></div> }
+			@case ('multi-model') { <img class="feature-image" src="/All models-one workspace.gif" alt="All models in one workspace" /> }
+			@case ('documents') { <img class="feature-image" src="/All models-one workspace.gif" alt="All models in one workspace" /> }
+			@case ('arena') { <img class="feature-image" src="/All models-one workspace.gif" alt="All models in one workspace" /> }
+			@case ('plugins') { <img class="feature-image" src="/plugins & search.gif" alt="Plugins and public search" /> }
+			@case ('context') { <img class="feature-image" src="/personal context.gif" alt="Personal context and Gmail" /> }
+			@case ('voice') { <img class="feature-image" src="/voice RAG.gif" alt="Voice, research, and retrieval" /> }
+			@case ('enterprise') { <img class="feature-image" src="/enterprise ready.gif" alt="Enterprise and efficiency features" /> }
+			@case ('security') { <img class="feature-image" src="/private and secure.gif" alt="Security and compliance controls" /> }
+			@default { <img class="feature-image" src="/All models-one workspace.gif" alt="All models in one workspace" /> }
 		}
 	</div>
 	<div class="feature-info"><h3>{{ feature().title }}</h3><p>{{ feature().description }}</p><ul class="feature-details">@for (detail of feature().details; track detail) { <li>{{ detail }}</li> }</ul><a class="text-link" routerLink="/demo" href="/demo">Learn More <span aria-hidden="true">→</span></a></div>

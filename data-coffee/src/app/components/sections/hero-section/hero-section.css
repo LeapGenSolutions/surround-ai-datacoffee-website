@@ -1,20 +1,24 @@
+.hero {
+	position: relative;
+	overflow: hidden;
+}
+
+.hero-grid {
+	align-items: center;
+}
+
 .hero-video {
 	width: 100%;
-	height: 100%;
-	object-fit: contain;
-	border-radius: 12px;
-	box-shadow: 0 24px 48px -12px rgba(0, 0, 0, 0.4);
-	transform: rotate(0deg);
+	height: auto;
+	max-height: 72vh;
+	object-fit: cover;
+	object-position: center;
+	display: block;
+	border-radius: 18px;
+	box-shadow: 0 32px 72px -24px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.08);
 	background: #000;
 }
 
-.product-window {
-	aspect-ratio: 16 / 10;
-	min-height: 500px;
-	max-width: 720px;
-	margin: 0 auto;
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	overflow: hidden;
+.hero-grid > .hero-video {
+	transform: rotate(0deg);
 }
