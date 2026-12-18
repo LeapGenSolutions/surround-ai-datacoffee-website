@@ -28,14 +28,14 @@ describe('App', () => {
     const header = compiled.querySelector('app-site-header');
     const footer = compiled.querySelector('app-site-footer');
 
-    expect(compiled.querySelector('app-announcement-bar')).toBeTruthy();
+    expect(compiled.querySelector('app-announcement-bar')).toBeNull();
     expect(compiled.querySelector('app-hero-section')).toBeTruthy();
     expect(compiled.querySelector('app-workspace-model')).toBeTruthy();
-    expect(compiled.querySelector('app-why-datacoffee')).toBeTruthy();
     expect(compiled.querySelector('app-how-it-works')).toBeTruthy();
-    expect(compiled.querySelector('app-agents-workflows')).toBeTruthy();
-    expect(compiled.querySelector('app-local-install')).toBeTruthy();
-    expect(compiled.querySelector('app-product-faq')).toBeTruthy();
+    expect(compiled.querySelector('app-why-datacoffee')).toBeNull();
+    expect(compiled.querySelector('app-agents-workflows')).toBeNull();
+    expect(compiled.querySelector('app-model-value')).toBeTruthy();
+    expect(compiled.querySelector('app-product-faq')).toBeNull();
     expect(header).toBeTruthy();
     expect(footer).toBeTruthy();
 
@@ -46,5 +46,17 @@ describe('App', () => {
     expect(compiled.querySelector('app-demo-form')).toBeTruthy();
     expect(compiled.querySelector('app-site-header')).toBe(header);
     expect(compiled.querySelector('app-site-footer')).toBe(footer);
+  });
+
+  it('shows the Why DataCoffee section on its own route', async () => {
+    const fixture = TestBed.createComponent(App);
+    const router = TestBed.inject(Router);
+    await router.navigateByUrl('/why');
+    fixture.detectChanges();
+    await fixture.whenStable();
+    const compiled = fixture.nativeElement as HTMLElement;
+
+    expect(compiled.querySelector('app-why-datacoffee')).toBeTruthy();
+    expect(compiled.querySelector('app-hero-section')).toBeNull();
   });
 });
