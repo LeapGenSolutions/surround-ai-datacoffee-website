@@ -30,11 +30,25 @@
       }
     </div>
 
-    <ol class="flow-steps" [attr.aria-label]="flows[flow()].label + ', step by step'">
-      @for (step of steps(); track step.node + $index; let i = $index) {
-        <li [class.is-current]="current() === i"><button type="button" (click)="selectStep(i)"><span>{{ i + 1 }}</span>{{ step.text }}</button></li>
+    <div class="flow-detail" (mouseenter)="paused.set(true)" (mouseleave)="paused.set(false)" (focusin)="paused.set(true)" (focusout)="paused.set(false)">
+      @for (step of [currentStep()]; track step) {
+        <article class="spotlight">
+          <p class="spot-count">Feature {{ current() + 1 }} of {{ steps().length }}</p>
+          <h3>{{ step.feature }}</h3>
+          <p class="spot-text">{{ step.text }}</p>
+          <p class="spot-win"><span aria-hidden="true">✓</span>{{ step.win }}</p>
+          <div class="spot-progress" aria-hidden="true">
+            @for (s of steps(); track s.node + $index; let i = $index) { <i [class.is-on]="i <= current()"></i> }
+          </div>
+        </article>
       }
-    </ol>
+
+      <ol class="flow-steps" [attr.aria-label]="flows[flow()].label + ', step by step'">
+        @for (step of steps(); track step.node + $index; let i = $index) {
+          <li [class.is-current]="current() === i"><button type="button" (click)="selectStep(i)" [attr.aria-current]="current() === i ? 'step' : null"><span>{{ i + 1 }}</span>{{ step.feature }}</button></li>
+        }
+      </ol>
+    </div>
 
     <a class="how-toggle" [routerLink]="'/how-it-works-detail'">See what happens when you ask <span aria-hidden="true">→</span></a>
   </div>
