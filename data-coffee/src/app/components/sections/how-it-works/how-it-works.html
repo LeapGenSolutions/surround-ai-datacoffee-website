@@ -1,20 +1,41 @@
 <section class="how-section" id="how-it-works">
   <div class="wrap">
-    <div class="how-heading">
-      <p class="eyebrow">A simple place to start</p>
-      <h2 class="section-heading">Start with a workspace. Build from there.</h2>
-      <a class="how-toggle" [routerLink]="detailHref" [queryParams]="expanded() ? null : { open: '1' }">
-        {{ expanded() ? 'Hide workflow detail' : 'Workflow detail' }}
-        <span aria-hidden="true">{{ expanded() ? '↑' : '↓' }}</span>
-      </a>
-      @if (expanded()) {
-        <p class="how-detail">Turn a repeatable idea into a workflow. Build enterprise copilots with skills, connectors, and knowledge graphs.</p>
+    <div class="how-heading enter">
+      <p class="eyebrow">How DataCoffee fits together</p>
+      <h2 class="section-heading">One workspace in front. A smart layer behind it.</h2>
+      <p class="section-intro">You work in one place. Behind it, DataCoffee finds the right context, protects your data, and picks the right model, while your files and history stay safe in Azure.</p>
+    </div>
+
+    <div class="map-toggle" role="group" aria-label="Choose a flow to trace">
+      @for (id of flowIds; track id) {
+        <button type="button" [class.is-on]="flow() === id" [attr.aria-pressed]="flow() === id" (click)="selectFlow(id)">{{ flows[id].label }}</button>
       }
     </div>
-    <div class="how-visual">
-      <video class="how-video" autoplay loop muted playsinline src="/product-animation.mp4">
-        Your browser does not support the video tag.
-      </video>
+
+    <div class="system-map enter">
+      @for (lane of lanes; track lane.title; let last = $last) {
+        <div class="map-lane">
+          <p class="lane-title">{{ lane.title }}</p>
+          <div class="lane-nodes">
+            @for (node of lane.nodes; track node.id) {
+              <div class="map-node" [class.in-flow]="order().has(node.id)" [class.is-current]="currentNode() === node.id">
+                @if (order().has(node.id)) { <span class="node-step">{{ order().get(node.id) }}</span> }
+                <b>{{ node.label }}</b>
+                <small>{{ node.note }}</small>
+              </div>
+            }
+          </div>
+        </div>
+        @if (!last) { <div class="map-link" aria-hidden="true"><i></i></div> }
+      }
     </div>
+
+    <ol class="flow-steps" [attr.aria-label]="flows[flow()].label + ', step by step'">
+      @for (step of steps(); track step.node + $index; let i = $index) {
+        <li [class.is-current]="current() === i"><button type="button" (click)="selectStep(i)"><span>{{ i + 1 }}</span>{{ step.text }}</button></li>
+      }
+    </ol>
+
+    <a class="how-toggle" [routerLink]="'/how-it-works-detail'">See what happens when you ask <span aria-hidden="true">→</span></a>
   </div>
 </section>

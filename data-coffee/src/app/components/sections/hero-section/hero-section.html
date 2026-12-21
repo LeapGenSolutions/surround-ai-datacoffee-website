@@ -3,11 +3,11 @@
 		<div class="hero-copy enter">
 			<p class="eyebrow"><span class="status-dot"></span> Every model. One workspace.</p>
 			<h1>One brew of every AI model</h1>
-			<p class="hero-description">Chat with every model, search your documents, and work together in shared team spaces, all installed where your data lives. Private by design, secure by default.</p>
-			<div class="hero-actions"><a class="button" routerLink="/demo" href="/demo">Get a Demo <span aria-hidden="true">↗</span></a><a class="text-link" href="#features">Explore the workspace <span aria-hidden="true">→</span></a></div>
+			<p class="hero-description">Chat with every model, search your documents, and work together in shared team spaces. Every answer shows which model wrote it and which files it came from.</p>
+			<div class="hero-actions"><a class="button" routerLink="/demo" href="/demo">Get a Demo <span aria-hidden="true">↗</span></a><a class="text-link" routerLink="/" fragment="features">Explore the workspace <span aria-hidden="true">→</span></a></div>
 			<div class="hero-note"><b aria-hidden="true">✳</b> One place to think, compare, and move work forward.</div>
 		</div>
-		<video class="hero-video enter enter-later" autoplay loop muted playsinline aria-label="DataCoffee AI workspace demo" src="/hero-animation.mp4"></video>
+		<video class="hero-video enter enter-later" autoplay loop muted [muted]="true" playsinline preload="auto" poster="/media/hero-poster.jpg" aria-label="DataCoffee AI workspace demo" src="/hero-animation.mp4"></video>
 		
 	</div>
 </section>

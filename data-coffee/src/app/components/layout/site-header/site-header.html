@@ -10,22 +10,22 @@
 				<div class="menu-panel">
 					<a routerLink="/" fragment="workspace" href="/#workspace" (click)="closeMenu()"><b>Workspace overview</b><small>Your chats, files, Arena, and work together</small></a>
 					<a routerLink="/" fragment="multi-model" href="/#multi-model" (click)="closeMenu()"><b>Multi-model chat</b><small>Use models enabled for your workspace</small></a>
-					<a routerLink="/" fragment="documents" href="/#documents" (click)="closeMenu()"><b>Documents</b><small>Ask questions across processed files</small></a>
-					<a routerLink="/" fragment="arena" href="/#arena" (click)="closeMenu()"><b>Model Arena</b><small>Compare responses side by side</small></a>
-					<a routerLink="/" fragment="agents" href="/#agents" (click)="closeMenu()"><b>Agents and workflows</b><small>Concept preview</small></a>
+					<a routerLink="/" fragment="workspace" href="/#workspace" (click)="closeMenu()"><b>Documents</b><small>Ask questions across your files</small></a>
+					<a routerLink="/" fragment="workspace" href="/#workspace" (click)="closeMenu()"><b>Model Arena</b><small>Compare responses side by side</small></a>
+					<a routerLink="/how-it-works-detail" fragment="agents" href="/how-it-works-detail#agents" (click)="closeMenu()"><b>Agents and workflows</b><small>A preview of what's next</small></a>
 					<a routerLink="/why" href="/why" (click)="closeMenu()"><b>Why DataCoffee</b><small>Why it fits your work</small></a>
-					<a routerLink="/" fragment="usage" href="/#usage" (click)="closeMenu()"><b>Usage overview</b><small>See demonstration usage estimates</small></a>
+					<a routerLink="/" fragment="usage" href="/#usage" (click)="closeMenu()"><b>Usage overview</b><small>Track tokens, cost, and credits</small></a>
 				</div>
 			</details>
 			<a routerLink="/why" href="/why" (click)="closeMenu()">Why DataCoffee</a>
 			<a routerLink="/how-it-works-detail" href="/how-it-works-detail" (click)="closeMenu()">How it works</a>
 			<a href="https://www.leapgen.ai/" (click)="closeMenu()">Company</a>
-			<a class="nav-auth-link" routerLink="/signin" href="/signin" (click)="closeMenu()">Sign In</a>
-			<a class="nav-auth-link nav-auth-signup" routerLink="/signup" href="/signup" (click)="closeMenu()">Sign Up</a>
+			<a class="nav-auth-link" [href]="signInUrl" (click)="closeMenu()">Sign In</a>
+			<a class="nav-auth-link nav-auth-signup" [href]="signUpUrl" (click)="closeMenu()">Sign Up</a>
 		</nav>
 		<div class="nav-actions">
-			<a class="nav-signin" routerLink="/signin" href="/signin">Sign In</a>
-			<a class="nav-signup" routerLink="/signup" href="/signup">Sign Up</a>
+			<a class="nav-signin" [href]="signInUrl">Sign In</a>
+			<a class="nav-signup" [href]="signUpUrl">Sign Up</a>
 			<a class="button demo-cta nav-cta" routerLink="/demo" href="/demo">Get a Demo <span aria-hidden="true">↗</span></a>
 		</div>
 		<button class="menu-toggle" type="button" aria-label="Toggle navigation" [attr.aria-expanded]="menuOpen()" aria-controls="primary-navigation" (click)="toggleMenu()"><span></span></button>

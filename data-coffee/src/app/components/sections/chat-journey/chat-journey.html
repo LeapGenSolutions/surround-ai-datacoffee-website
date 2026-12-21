@@ -1,0 +1,99 @@
+<section class="journey" id="journey">
+  <div class="wrap">
+    <div class="journey-heading enter">
+      <p class="eyebrow">How it works</p>
+      <h1 class="section-heading">From your first question to an answer you can trust.</h1>
+      <p class="section-intro">Here is what DataCoffee does every time you ask something, and the techniques that keep each answer accurate, private, and efficient.</p>
+    </div>
+
+    <div class="journey-layout">
+      <div class="journey-preview" aria-hidden="true">
+        <div class="preview-window">
+          <div class="preview-bar"><span class="preview-dot"></span><span>DataCoffee</span><span class="preview-step">Step {{ active() + 1 }} of {{ steps.length }}</span></div>
+          <div class="preview-body">
+            @switch (active()) {
+              @case (0) {
+                <div class="pv pv-start">
+                  <span class="pv-btn">Sign in with Microsoft</span>
+                  <span class="pv-btn">Sign in with Google</span>
+                  <p class="pv-label">Choose a model</p>
+                  <div class="pv-chips"><span class="pv-chip is-on">Claude</span><span class="pv-chip">GPT</span><span class="pv-chip">Gemini</span><span class="pv-chip">+ more</span></div>
+                </div>
+              }
+              @case (1) {
+                <div class="pv">
+                  <div class="pv-memory">✳ Remembers: you lead the Northstar launch</div>
+                  <div class="pv-user">What are the biggest risks in our launch plan?</div>
+                  <div class="pv-mic"><i></i><i></i><i></i><i></i><i></i> or just say it</div>
+                </div>
+              }
+              @case (2) {
+                <div class="pv">
+                  <div class="pv-user">What are the biggest risks in our launch plan?</div>
+                  <div class="pv-sources">
+                    <span class="pv-source is-picked"><b>PDF</b> launch-plan.pdf<em>3 passages</em></span>
+                    <span class="pv-source is-picked"><b>DOC</b> support-runbook.docx<em>1 passage</em></span>
+                    <span class="pv-source"><b>WEB</b> public search<em>not needed</em></span>
+                  </div>
+                  <p class="pv-note">Only the best-matching passages go to the model.</p>
+                </div>
+              }
+              @case (3) {
+                <div class="pv">
+                  <p class="pv-label">What the model receives</p>
+                  <div class="pv-redact">Escalate to <mark>[email removed]</mark> and use key <mark>[secret removed]</mark> for the staging build.</div>
+                  <p class="pv-note">Removed before it leaves your workspace.</p>
+                </div>
+              }
+              @case (4) {
+                <div class="pv pv-meters">
+                  <div class="pv-meter"><span>Similar question asked before</span><b>Answered from cache</b></div>
+                  <div class="pv-meter"><span>Long conversation</span><b>Trimmed to what matters</b></div>
+                  <div class="pv-meter"><span>Team budget</span><b>Checked ✓</b></div>
+                </div>
+              }
+              @case (5) {
+                <div class="pv">
+                  <div class="pv-switch">Claude is busy right now → answered by GPT, approved for your team</div>
+                  <div class="pv-answer">The plan is solid, but three risks need an owner: <strong>timeline</strong>, <strong>pricing sign-off</strong>, and <strong>support readiness</strong><span class="pv-caret"></span></div>
+                </div>
+              }
+              @default {
+                <div class="pv">
+                  <div class="pv-answer">The plan is solid, but three risks need an owner: <strong>timeline</strong>, <strong>pricing sign-off</strong>, and <strong>support readiness</strong>.</div>
+                  <div class="pv-cites"><span><b>PDF</b> launch-plan.pdf</span><span><b>DOC</b> support-runbook.docx</span></div>
+                  <div class="pv-usage">Logged to your usage dashboard</div>
+                </div>
+              }
+            }
+          </div>
+        </div>
+      </div>
+
+      <ol class="journey-steps">
+        @for (step of steps; track step.title; let i = $index) {
+          <li #step class="journey-step" [attr.data-index]="i" [class.is-active]="active() === i">
+            <span class="journey-num">{{ (i + 1).toString().padStart(2, '0') }}</span>
+            <div>
+              <h2>{{ step.title }}</h2>
+              <p>{{ step.text }}</p>
+              <div class="journey-tags">
+                <span class="tag-feature">{{ step.feature }}</span>
+                <span class="tag-efficiency"><b>Efficient:</b> {{ step.efficiency }}</span>
+              </div>
+            </div>
+          </li>
+        }
+      </ol>
+    </div>
+
+    <div class="journey-upload enter">
+      <h2>And when you add a document</h2>
+      <ol>
+        @for (step of uploadSteps; track step.title; let i = $index) {
+          <li><span class="journey-num">{{ i + 1 }}</span><div><b>{{ step.title }}</b><p>{{ step.text }}</p></div></li>
+        }
+      </ol>
+    </div>
+  </div>
+</section>

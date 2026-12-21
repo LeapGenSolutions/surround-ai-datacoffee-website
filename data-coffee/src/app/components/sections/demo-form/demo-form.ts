@@ -27,8 +27,9 @@ export class DemoForm {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(form.value),
       });
-      const result = await response.json() as { message?: string; error?: string };
-      if (!response.ok) throw new Error(result.error ?? 'We could not submit your request. Please try again.');
+      // Hosting can answer with an HTML error page, so don't assume JSON.
+      const result = await response.json().catch(() => ({})) as { message?: string; error?: string };
+      if (!response.ok) throw new Error(result.error ?? 'We could not send your request right now. Please try again in a moment.');
       this.formState.set('success');
       this.formNotice.set(result.message ?? 'Thanks. Your demo request has been received.');
       form.resetForm();

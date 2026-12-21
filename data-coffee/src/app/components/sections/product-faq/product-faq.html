@@ -1,54 +1,54 @@
 <section class="faq-section" id="faq">
   <div class="wrap faq-layout">
-    <div class="faq-heading">
+    <div class="faq-heading enter">
       <p class="eyebrow">Good to know</p>
       <h2 class="section-heading">A few questions, clearly answered.</h2>
-      <a class="text-link" href="/demo">Talk through your setup <span aria-hidden="true">→</span></a>
+      <a class="text-link" routerLink="/demo">Talk through your setup <span aria-hidden="true">→</span></a>
     </div>
-    <div class="faq-list">
+    <div class="faq-list enter enter-later">
       <details class="faq-item">
         <summary>What is a workspace?</summary>
-        <p>A workspace is the container for chats, documents, Model Arena, agents, plugins, search tools, and related work. Every account begins with a default workspace; custom workspaces let you name and organize separate projects. Sharing and access controls depend on the account setup and are still evolving.</p>
+        <p>A workspace holds your chats, documents, Model Arena comparisons, plugins, and search tools. Everyone starts with a default workspace, and you can create named workspaces for each project or team.</p>
       </details>
       <details class="faq-item">
         <summary>Which AI models can I use?</summary>
-        <p>Use models available through the catalog and provider accounts configured for your workspace. DataCoffee identifies the selected model and does not silently switch providers if it is unavailable; "all models" means the models enabled for your account.</p>
+        <p>Leading models from OpenAI, Anthropic, and Google, plus models you deploy through Azure AI Foundry. Your admin chooses which models each workspace can use. If a provider is busy or down, DataCoffee can switch to another approved model, and every answer shows the model that actually wrote it.</p>
       </details>
       <details class="faq-item">
         <summary>What kinds of documents can I ask about?</summary>
-        <p>Text and code files, DOCX documents, and PDFs with a text layer have native extraction. Scanned PDFs, images, XLSX spreadsheets, and PPTX slides require OCR to be configured. Upload status reports whether extraction and indexing succeeded.</p>
+        <p>PDFs, Word documents, and text or code files work out of the box. Scanned PDFs, images, spreadsheets, and slides are supported once OCR is turned on for your workspace. Each upload shows when it's ready to use.</p>
       </details>
       <details class="faq-item">
-        <summary>Can I verify where an answer came from?</summary>
-        <p>Document-grounded answers can include source references. If extraction or indexing fails, the product reports that outcome rather than inventing source text.</p>
+        <summary>Can I check where an answer came from?</summary>
+        <p>Yes. Answers based on your documents link back to the files they came from. If a file can't be read, DataCoffee tells you instead of guessing.</p>
       </details>
       <details class="faq-item">
-        <summary>Are usage and cost figures final billing amounts?</summary>
-        <p>No. Usage, token-cost estimates, credits, and payment behavior are demonstrations for product exploration. They are not used for invoicing or enforceable quotas. Atomic billing history and pooled pay vs. multi-vendor seat tracking are available for transparency.</p>
+        <summary>How do I keep track of AI usage and cost?</summary>
+        <p>The usage dashboard shows tokens, estimated cost, and credits across your workspace, with a history of every charge. Figures are estimates to help you plan; they aren't invoices.</p>
       </details>
       <details class="faq-item">
-        <summary>Does my data stay on my device?</summary>
-        <p>Not in every setup. Workspace content is stored by the configured DataCoffee services. When you use a hosted model, prompts and relevant context are sent to that model provider; provider retention depends on its account and configuration. Temporary chat attachments are local to the browser, but live provider requests still leave the device.</p>
+        <summary>Where does my data go?</summary>
+        <p>Your workspace content is stored in your DataCoffee environment. When you ask a hosted model a question, the prompt and the context it needs are sent to that model's provider, under the provider account set up for your organization. Temporary chats keep attachments in your browser.</p>
       </details>
       <details class="faq-item">
-        <summary>Can I install DataCoffee locally?</summary>
-        <p>A local install for running small local models and local agents is in development and is not available in the current product build yet. Development-only SQLite notes, usage tracking, and atomic billing history are planned for the local option.</p>
+        <summary>Can I run DataCoffee locally?</summary>
+        <p>A local version for running small models and agents on your own machine is in development.</p>
       </details>
       <details class="faq-item">
-        <summary>Are agents and workflows available now?</summary>
-        <p>Agent and workflow examples on this page are concept previews. They describe the direction of the product and are not currently available features. Enterprise copilot builder, connectors, and knowledge graph are on the roadmap.</p>
+        <summary>Are agents and workflows available today?</summary>
+        <p>Not yet. The agents and workflows on this site preview where DataCoffee is heading, including an enterprise copilot builder, connectors, and knowledge graphs.</p>
       </details>
       <details class="faq-item">
-        <summary>What integrations are supported?</summary>
-        <p>Gmail and Microsoft (Entra ID / Azure AD) authentication are supported. Plugins catalog, public search APIs (web, academic), and 100+ enterprise connectors (Salesforce, Jira, Slack, Confluence, etc.) are available or on the roadmap.</p>
+        <summary>What can DataCoffee connect to?</summary>
+        <p>Sign in with Microsoft or Google, connect Gmail, and use the plugin catalog with public web and academic search. Connectors for tools such as Microsoft 365, Jira, Salesforce, and Confluence are configured from the DataCoffee interface.</p>
       </details>
       <details class="faq-item">
         <summary>Is voice input supported?</summary>
-        <p>Yes: real-time dictation, live conversation mode with voice activity detection, and audio file upload with speaker diarization.</p>
+        <p>Yes. Dictate messages in real time, talk to DataCoffee in live conversation mode, or upload audio and get a transcript that tells speakers apart.</p>
       </details>
       <details class="faq-item">
-        <summary>What security and compliance features exist?</summary>
-        <p>RAG gating with classification-based access, automatic PII/secret redaction, SOC 2 / GDPR / HIPAA aligned controls, runtime crash protection, and audit logging via AI ops.</p>
+        <summary>How is my data protected?</summary>
+        <p>Access to documents follows classification rules, personal data and secrets are redacted before they reach a model, and AI activity is logged for audit.</p>
       </details>
     </div>
   </div>

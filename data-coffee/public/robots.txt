@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://nice-bush-03e07f10f.4.azurestaticapps.net/sitemap.xml

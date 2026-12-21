@@ -1,16 +1,16 @@
 <article class="feature-card enter" [id]="feature().id">
 	<div class="feature-art" [class.docs-art]="feature().kind === 'documents'" [class.arena-art]="feature().kind === 'arena'" aria-hidden="true">
 		@switch (feature().kind) {
-			@case ('multi-model') { <img class="feature-image" src="/All models-one workspace.gif" alt="All models in one workspace" /> }
-			@case ('documents') { <img class="feature-image" src="/All models-one workspace.gif" alt="All models in one workspace" /> }
-			@case ('arena') { <img class="feature-image" src="/All models-one workspace.gif" alt="All models in one workspace" /> }
-			@case ('plugins') { <img class="feature-image" src="/plugins & search.gif" alt="Plugins and public search" /> }
-			@case ('context') { <img class="feature-image" src="/personal context.gif" alt="Personal context and Gmail" /> }
-			@case ('voice') { <img class="feature-image" src="/voice RAG.gif" alt="Voice, research, and retrieval" /> }
-			@case ('enterprise') { <img class="feature-image" src="/enterprise ready.gif" alt="Enterprise and efficiency features" /> }
-			@case ('security') { <img class="feature-image" src="/private and secure.gif" alt="Security and compliance controls" /> }
-			@default { <img class="feature-image" src="/All models-one workspace.gif" alt="All models in one workspace" /> }
+			@case ('multi-model') { <img class="feature-image" src="/media/feature-models.webp" width="738" height="424" loading="lazy" decoding="async" alt="All models in one workspace" /> }
+			@case ('documents') { <img class="feature-image" src="/media/feature-models.webp" width="738" height="424" loading="lazy" decoding="async" alt="All models in one workspace" /> }
+			@case ('arena') { <img class="feature-image" src="/media/feature-models.webp" width="738" height="424" loading="lazy" decoding="async" alt="All models in one workspace" /> }
+			@case ('plugins') { <img class="feature-image" src="/media/feature-plugins.webp" width="740" height="424" loading="lazy" decoding="async" alt="Plugins and public search" /> }
+			@case ('context') { <img class="feature-image" src="/media/feature-context.webp" width="738" height="424" loading="lazy" decoding="async" alt="Personal context and Gmail" /> }
+			@case ('voice') { <img class="feature-image" src="/media/feature-voice.webp" width="738" height="426" loading="lazy" decoding="async" alt="Voice, research, and retrieval" /> }
+			@case ('enterprise') { <img class="feature-image" src="/media/feature-enterprise.webp" width="740" height="426" loading="lazy" decoding="async" alt="Enterprise and efficiency features" /> }
+			@case ('security') { <img class="feature-image" src="/media/feature-security.webp" width="738" height="426" loading="lazy" decoding="async" alt="Security and compliance controls" /> }
+			@default { <img class="feature-image" src="/media/feature-models.webp" width="738" height="424" loading="lazy" decoding="async" alt="All models in one workspace" /> }
 		}
 	</div>
-	<div class="feature-info"><h3>{{ feature().title }}</h3><p>{{ feature().description }}</p><ul class="feature-details">@for (detail of feature().details; track detail) { <li>{{ detail }}</li> }</ul><a class="text-link" routerLink="/demo" href="/demo">Learn More <span aria-hidden="true">→</span></a></div>
+	<div class="feature-info"><h3>{{ feature().title }}</h3><p>{{ feature().description }}</p><ul class="feature-details">@for (detail of feature().details; track detail) { <li>{{ detail }}</li> }</ul><a class="text-link" routerLink="/demo" href="/demo">See it in a demo <span aria-hidden="true">→</span></a></div>
 </article>
