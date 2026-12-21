@@ -169,7 +169,7 @@ h1 em { color: var(--green); font-style: normal; }
 .chart-lines { position: absolute; inset: 14px 12px 22px; display: flex; flex-direction: column; justify-content: space-between; }
 .chart-lines i { width: 100%; border-top: 1px dashed rgba(226, 238, 224, .13); }
 .chart-bars { position: absolute; inset: 20px 21px 22px; display: flex; align-items: end; justify-content: space-around; gap: 10px; }
-.chart-bars i { width: 8%; min-width: 12px; height: var(--bar); border-radius: 3px 3px 0 0; background: #91cfb0; opacity: .8; }
+.chart-bars i { width: 8%; min-width: 12px; height: var(--bar); border-radius: 3px 3px 0 0; background: #91cfb0; opacity: .8; transition: height .9s cubic-bezier(.2, .7, .2, 1); transition-delay: calc(var(--i, 0) * 60ms); }
 .chart-bars i:nth-child(3n) { background: var(--lime); }
 .chart-labels { position: absolute; right: 13px; bottom: 5px; left: 13px; display: flex; justify-content: space-between; color: #9eb8a9; font-size: 7px; }
 .dashboard-disclaimer { max-width: 620px; margin: 12px 0 0; color: #a9c1b2; font-size: 9px; }
@@ -360,7 +360,7 @@ h1 em { color: var(--green); font-style: normal; }
 html,
 body {
   max-width: 100%;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 body,
@@ -835,7 +835,7 @@ html,
 body {
   width: 100%;
   max-width: 100%;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 .wrap {
@@ -1363,3 +1363,17 @@ app-site-footer {
   .local-layout { gap: 24px; }
   .local-copy h2 { font-size: 32px; }
 }
+
+/* Scroll reveal: .enter elements fade up when they enter the viewport (see reveal-on-scroll.ts). */
+.enter { transition: opacity .65s ease, transform .65s ease; }
+.enter-later { transition-delay: .12s; }
+.js-reveal .enter:not(.is-visible) { opacity: 0; transform: translateY(18px); }
+.js-reveal .dashboard-visual:not(.is-visible) .chart-bars i { height: 0; }
+
+/* Mobile hero: keep the gradient shape behind the image, not behind the copy. */
+@media (max-width: 720px) {
+  .hero::after { top: auto; bottom: 0; width: 100%; height: 34%; clip-path: polygon(28% 0, 100% 18%, 100% 100%, 0 100%); }
+}
+
+/* Keyboard focus: visible ring for keyboard users only. */
+:where(a, button, summary, input, textarea, select, [tabindex]):focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; border-radius: 4px; }

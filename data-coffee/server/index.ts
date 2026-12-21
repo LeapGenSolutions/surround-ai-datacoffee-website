@@ -62,97 +62,12 @@ export function createApp({ demoStore, staticDirectory = browserOutput }: AppOpt
     }
   });
 
-  const sessionCookieName = 'datacoffee_session';
-
-  const getSessionCookie = (request: Request): string => {
-    const cookieHeader = request.headers.cookie ?? '';
-    const match = cookieHeader
-      .split(';')
-      .map((item) => item.trim())
-      .find((item) => item.startsWith(`${sessionCookieName}=`));
-    return match ? decodeURIComponent(match.slice(match.indexOf('=') + 1)) : '';
-  };
-
-  const setSessionCookie = (response: Response, sessionId: string, expiresAt: string) => {
-    const secure = process.env.NODE_ENV === 'production' ? '; Secure' : '';
-    response.setHeader('Set-Cookie', `${sessionCookieName}=${encodeURIComponent(sessionId)}; Path=/; HttpOnly; SameSite=Lax; Expires=${new Date(expiresAt).toUTCString()}${secure}`);
-  };
-
-  const clearSessionCookie = (response: Response) => {
-    const secure = process.env.NODE_ENV === 'production' ? '; Secure' : '';
-    response.setHeader('Set-Cookie', `${sessionCookieName}=; Path=/; HttpOnly; SameSite=Lax; Max-Age=0${secure}`);
-  };
-
-  app.post('/api/auth/register', (request: Request, response: Response) => {
-    const body = request.body as Record<string, unknown> | undefined;
-    const name = typeof body?.name === 'string' ? body.name.trim() : '';
-    const email = typeof body?.email === 'string' ? body.email.trim().toLowerCase() : '';
-    const company = typeof body?.company === 'string' ? body.company.trim() : '';
-    const password = typeof body?.password === 'string' ? body.password : '';
-    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-    if (!name || name.length > 150 || !company || company.length > 200
-      || !emailPattern.test(email) || email.length > 254
-      || password.length < 8 || password.length > 128) {
-      response.status(400).json({ error: 'Enter a name, company, valid email, and password with 8–128 characters.' });
-      return;
-    }
-
-    try {
-      const account = demoStore.createAccount(name, email, company, password);
-      const session = demoStore.createSession(account.id);
-      setSessionCookie(response, session.id, session.expiresAt);
-      response.status(201).json({ account, message: 'Account created successfully.' });
-    } catch (error) {
-      if (error instanceof Error && error.message.includes('already exists')) {
-        response.status(409).json({ error: error.message });
-        return;
-      }
-      console.error('Unable to register account:', error);
-      response.status(500).json({ error: 'We could not create your account.' });
-    }
-  });
-
-  app.post('/api/auth/login', (request: Request, response: Response) => {
-    const body = request.body as Record<string, unknown> | undefined;
-    const email = typeof body?.email === 'string' ? body.email.trim().toLowerCase() : '';
-    const password = typeof body?.password === 'string' ? body.password : '';
-
-    if (!email || !password) {
-      response.status(400).json({ error: 'Enter your email address and password.' });
-      return;
-    }
-
-    const account = demoStore.verifyAccount(email, password);
-    if (!account) {
-      response.status(401).json({ error: 'Invalid email or password.' });
-      return;
-    }
-
-    const session = demoStore.createSession(account.id);
-    setSessionCookie(response, session.id, session.expiresAt);
-    response.json({ account, message: 'Signed in successfully.' });
-  });
-
-  app.get('/api/auth/me', (request: Request, response: Response) => {
-    const account = demoStore.getSessionAccount(getSessionCookie(request));
-    if (!account) {
-      response.status(401).json({ account: null });
-      return;
-    }
-    response.json({ account });
-  });
-
-  app.post('/api/auth/logout', (request: Request, response: Response) => {
-    demoStore.deleteSessionById(getSessionCookie(request));
-    clearSessionCookie(response);
-    response.status(204).end();
-  });
-
   if (staticDirectory) {
     app.use(express.static(staticDirectory));
-    app.get(/^(?!\/api\/).*/, (_request: Request, response: Response) => {
-      response.sendFile(resolve(staticDirectory, 'index.html'));
+    const appRoutes = new Set(['/', '/why', '/how-it-works-detail', '/faq', '/demo', '/signin', '/signup']);
+    app.get(/^(?!\/api\/).*/, (request: Request, response: Response) => {
+      const path = request.path.replace(/\/+$/, '') || '/';
+      response.status(appRoutes.has(path) ? 200 : 404).sendFile(resolve(staticDirectory, 'index.html'));
     });
   }
 

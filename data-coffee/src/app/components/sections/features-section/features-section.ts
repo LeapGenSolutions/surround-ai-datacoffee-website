@@ -10,7 +10,7 @@ import { FeatureCard, FeatureCardData } from '../feature-card/feature-card';
 export class FeaturesSection {
   protected readonly features: FeatureCardData[] = [
     {
-      id: 'workspace', kind: 'multi-model', title: 'All models, one workspace',
+      id: 'multi-model', kind: 'multi-model', title: 'All models, one workspace',
       description: 'Pick a model, bring your context, and compare results — without switching tools.',
       details: ['Every model available to your workspace in one place.', 'Your documents and sources stay with the workspace.', 'Compare options before you commit to an answer.'],
     },

@@ -1,6 +1,37 @@
 {
-  "navigationFallback": {
-    "rewrite": "/index.html",
-    "exclude": ["/brand/*", "*.{js,css,ico,png,jpg,svg,webp,woff,woff2,json}"]
+  "routes": [
+    {
+      "route": "/why",
+      "rewrite": "/index.html"
+    },
+    {
+      "route": "/how-it-works-detail",
+      "rewrite": "/index.html"
+    },
+    {
+      "route": "/faq",
+      "rewrite": "/index.html"
+    },
+    {
+      "route": "/demo",
+      "rewrite": "/index.html"
+    },
+    {
+      "route": "/signin",
+      "rewrite": "/index.html"
+    },
+    {
+      "route": "/signup",
+      "rewrite": "/index.html"
+    }
+  ],
+  "responseOverrides": {
+    "404": {
+      "rewrite": "/index.html",
+      "statusCode": 404
+    }
+  },
+  "mimeTypes": {
+    ".webp": "image/webp"
   }
 }
