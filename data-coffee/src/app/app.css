@@ -1385,3 +1385,20 @@ app-site-footer {
   .hero { padding: 48px 0; }
   .workspace-section, .how-section, .features, .dashboard { padding: 48px 0; }
 }
+
+/* Hero facts: real product facts in place of usage stats we don't have yet */
+.hero-facts { display: flex; flex-wrap: wrap; gap: 14px 30px; margin: 30px 0 0; padding: 0; list-style: none; }
+.hero-facts li { display: grid; gap: 2px; }
+.hero-facts b { font-family: var(--font-display); font-size: 24px; font-weight: 700; line-height: 1; color: var(--ink); }
+.hero-facts span { color: var(--muted); font-size: 12px; }
+
+/* Feature cards: show each illustration whole (it was cropped to a 180px strip) */
+.feature-art { height: auto; aspect-ratio: 738 / 424; }
+.feature-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 1100px) { .feature-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .feature-grid { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 640px) {
+  .hero-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .hero-facts b { font-size: 20px; }
+  .hero-facts span { font-size: 11px; line-height: 1.35; }
+}
