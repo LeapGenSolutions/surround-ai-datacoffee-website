@@ -1,5 +1,6 @@
 .model-value {
-  padding: 80px 0;
+  /* Follows the features grid on the same background, so no top gap of its own. */
+  padding: 8px 0 64px;
   background: linear-gradient(180deg, var(--bg) 0%, color-mix(in srgb, var(--alpha) 3%, var(--bg)) 100%);
 }
 
@@ -24,7 +25,7 @@
 
 @media (max-width: 900px) {
   .model-value {
-    padding: 56px 0;
+    padding: 0 0 48px;
   }
 
   .model-value-grid {

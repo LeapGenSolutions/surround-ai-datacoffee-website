@@ -1377,3 +1377,11 @@ app-site-footer {
 
 /* Keyboard focus: visible ring for keyboard users only. */
 :where(a, button, summary, input, textarea, select, [tabindex]):focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; border-radius: 4px; }
+
+/* Section rhythm: one consistent, tighter gap between homepage sections */
+.hero { padding: 72px 0 64px; }
+.workspace-section, .how-section, .features, .dashboard { padding: 64px 0; }
+@media (max-width: 700px) {
+  .hero { padding: 48px 0; }
+  .workspace-section, .how-section, .features, .dashboard { padding: 48px 0; }
+}
