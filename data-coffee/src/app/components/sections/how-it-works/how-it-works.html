@@ -12,40 +12,42 @@
       }
     </div>
 
-    <div class="system-map enter">
-      @for (lane of lanes; track lane.title; let last = $last) {
-        <div class="map-lane">
-          <p class="lane-title">{{ lane.title }}</p>
-          <div class="lane-nodes">
-            @for (node of lane.nodes; track node.id) {
-              <div class="map-node" [class.in-flow]="order().has(node.id)" [class.is-current]="currentNode() === node.id">
-                @if (order().has(node.id)) { <span class="node-step">{{ order().get(node.id) }}</span> }
-                <b>{{ node.label }}</b>
-                <small>{{ node.note }}</small>
+    <div class="map-stage" (mouseenter)="paused.set(true)" (mouseleave)="paused.set(false)" (focusin)="paused.set(true)" (focusout)="paused.set(false)">
+      <div class="system-map enter">
+        @for (lane of lanes; track lane.title; let last = $last, li = $index) {
+          <div class="map-lane" [class.has-current]="laneStep(lane).length">
+            <p class="lane-title">{{ lane.title }}</p>
+            <div class="lane-nodes">
+              @for (node of lane.nodes; track node.id) {
+                <div class="map-node" [class.in-flow]="order().has(node.id)" [class.is-current]="currentNode() === node.id" (click)="selectNode(node.id)">
+                  @if (order().has(node.id)) { <span class="node-step">{{ order().get(node.id) }}</span> }
+                  <b>{{ node.label }}</b>
+                  <small>{{ node.note }}</small>
+                  @if (stepFor().get(node.id); as step) {
+                    <div class="node-feature">
+                      @if (step.feature !== node.label) { <strong>{{ step.feature }}</strong> }
+                      <span><i aria-hidden="true">✓</i>{{ step.win }}</span>
+                    </div>
+                  }
+                </div>
+              }
+            </div>
+            @for (step of laneStep(lane); track step) {
+              <div class="lane-callout" [class.callout-end]="li >= 3" aria-hidden="true">
+                <strong><em>{{ order().get(step.node) }}</em>{{ step.feature }}</strong>
+                <span><i>✓</i>{{ step.win }}</span>
               </div>
             }
           </div>
-        </div>
-        @if (!last) { <div class="map-link" aria-hidden="true"><i></i></div> }
-      }
-    </div>
-
-    <div class="flow-detail" (mouseenter)="paused.set(true)" (mouseleave)="paused.set(false)" (focusin)="paused.set(true)" (focusout)="paused.set(false)">
-      @for (step of [currentStep()]; track step) {
-        <article class="spotlight">
-          <p class="spot-count">Feature {{ current() + 1 }} of {{ steps().length }}</p>
-          <h3>{{ step.feature }}</h3>
-          <p class="spot-text">{{ step.text }}</p>
-          <p class="spot-win"><span aria-hidden="true">✓</span>{{ step.win }}</p>
-          <div class="spot-progress" aria-hidden="true">
-            @for (s of steps(); track s.node + $index; let i = $index) { <i [class.is-on]="i <= current()"></i> }
-          </div>
-        </article>
-      }
+          @if (!last) { <div class="map-link" aria-hidden="true"><i></i></div> }
+        }
+      </div>
 
       <ol class="flow-steps" [attr.aria-label]="flows[flow()].label + ', step by step'">
         @for (step of steps(); track step.node + $index; let i = $index) {
-          <li [class.is-current]="current() === i"><button type="button" (click)="selectStep(i)" [attr.aria-current]="current() === i ? 'step' : null"><span>{{ i + 1 }}</span>{{ step.feature }}</button></li>
+          <li [class.is-done]="i <= current()" [class.is-current]="current() === i">
+            <button type="button" (click)="selectStep(i)" [attr.aria-current]="current() === i ? 'step' : null" [attr.aria-label]="'Step ' + (i + 1) + ': ' + step.feature" [title]="step.feature">{{ i + 1 }}</button>
+          </li>
         }
       </ol>
     </div>

@@ -5,7 +5,7 @@ type FlowId = 'question' | 'document';
 
 interface MapNode { id: string; label: string; note: string; }
 interface Lane { title: string; nodes: MapNode[]; }
-interface FlowStep { node: string; feature: string; text: string; win: string; }
+interface FlowStep { node: string; feature: string; win: string; }
 
 /**
  * Public, plain-language version of the DataCoffee system architecture diagram.
@@ -65,27 +65,27 @@ export class HowItWorks {
     question: {
       label: 'Ask a question',
       steps: [
-        { node: 'app', feature: 'Single sign-on', text: 'Sign in with Microsoft or Google and ask your question.', win: 'No new passwords. Your team is in within seconds.' },
-        { node: 'chat', feature: 'Every model, one chat', text: 'Pick GPT, Claude, or Gemini, and switch any time in the same conversation.', win: 'No juggling tabs or separate AI subscriptions.' },
-        { node: 'memory', feature: 'Memory', text: 'DataCoffee recalls what matters from your earlier conversations.', win: 'You never have to repeat yourself.' },
-        { node: 'retrieval', feature: 'Smart retrieval', text: 'It searches your documents and ranks the passages that answer the question.', win: 'Only relevant passages are sent, so answers are sharper and cost less.' },
-        { node: 'index', feature: 'Source citations', text: 'The best-matching passages come from your search index, and the answer links back to them.', win: 'You can check where every claim came from.' },
-        { node: 'redact', feature: 'Redaction', text: 'Personal data and secrets are removed before anything leaves.', win: 'Safe to use with real work documents.' },
-        { node: 'cache', feature: 'Cache & budgets', text: 'A repeat question is answered from cache. A new one is checked against your budget.', win: 'No paying twice for the same answer, and no surprise bills.' },
-        { node: 'routing', feature: 'Automatic fallback', text: 'If the chosen model is busy or down, an approved backup takes over.', win: 'Your work keeps going through provider outages.' },
-        { node: 'anthropic', feature: 'Streaming answers', text: 'The answer streams back as it is written, labelled with the model that wrote it.', win: 'You start reading in seconds, not after the whole answer is done.' },
-        { node: 'history', feature: 'Usage tracking', text: 'The answer, its sources, and the token usage are saved to your history.', win: 'See cost by person and by model in your dashboard.' },
+        { node: 'app', feature: 'Single sign-on', win: 'No new passwords. Your team is in within seconds.' },
+        { node: 'chat', feature: 'Every model, one chat', win: 'No juggling tabs or separate AI subscriptions.' },
+        { node: 'memory', feature: 'Memory', win: 'You never have to repeat yourself.' },
+        { node: 'retrieval', feature: 'Smart retrieval', win: 'Only relevant passages are sent, so answers are sharper and cost less.' },
+        { node: 'index', feature: 'Source citations', win: 'You can check where every claim came from.' },
+        { node: 'redact', feature: 'Redaction', win: 'Safe to use with real work documents.' },
+        { node: 'cache', feature: 'Cache & budgets', win: 'No paying twice for the same answer, and no surprise bills.' },
+        { node: 'routing', feature: 'Automatic fallback', win: 'Your work keeps going through provider outages.' },
+        { node: 'anthropic', feature: 'Streaming answers', win: 'You start reading in seconds, not after the whole answer is done.' },
+        { node: 'history', feature: 'Usage tracking', win: 'See cost by person and by model in your dashboard.' },
       ],
     },
     document: {
       label: 'Add a document',
       steps: [
-        { node: 'app', feature: 'Drag-and-drop upload', text: 'Drop a file straight into your workspace.', win: 'Ready to use without any setup.' },
-        { node: 'docs', feature: 'Document status', text: 'Each file shows its progress while it is processed.', win: 'You know exactly when it is ready to ask about.' },
-        { node: 'ocr', feature: 'Document reading', text: 'Scanned pages and images are turned into searchable text.', win: 'Even paper scans become answerable.' },
-        { node: 'files', feature: 'Secure storage', text: 'The original file is stored safely in Azure.', win: 'Your originals stay intact and private.' },
-        { node: 'retrieval', feature: 'Smart chunking', text: 'The text is split into passages and prepared for search.', win: 'Later answers pull only the passages they need.' },
-        { node: 'index', feature: 'Safe go-live', text: 'The new version goes live only once it is fully indexed.', win: 'Answers never use a half-processed file.' },
+        { node: 'app', feature: 'Drag-and-drop upload', win: 'Ready to use without any setup.' },
+        { node: 'docs', feature: 'Document status', win: 'You know exactly when it is ready to ask about.' },
+        { node: 'ocr', feature: 'Document reading', win: 'Even paper scans become answerable.' },
+        { node: 'files', feature: 'Secure storage', win: 'Your originals stay intact and private.' },
+        { node: 'retrieval', feature: 'Smart chunking', win: 'Later answers pull only the passages they need.' },
+        { node: 'index', feature: 'Safe go-live', win: 'Answers never use a half-processed file.' },
       ],
     },
   };
@@ -98,8 +98,9 @@ export class HowItWorks {
   protected readonly steps = computed(() => this.flows[this.flow()].steps);
   /** node id -> 1-based position in the active flow */
   protected readonly order = computed(() => new Map(this.steps().map((s, i) => [s.node, i + 1])));
-  protected readonly currentStep = computed(() => this.steps()[this.current()]);
-  protected readonly currentNode = computed(() => this.currentStep()?.node);
+  protected readonly currentNode = computed(() => this.steps()[this.current()]?.node);
+  /** node id -> its step in the active flow, for the feature callout */
+  protected readonly stepFor = computed(() => new Map(this.steps().map((s) => [s.node, s])));
 
   constructor() {
     const destroyRef = inject(DestroyRef);
@@ -119,5 +120,16 @@ export class HowItWorks {
 
   protected selectStep(index: number): void {
     this.current.set(index);
+  }
+
+  /** The active step, as a one-item list, when it sits in this lane (re-keys the callout per step). */
+  protected laneStep(lane: Lane): FlowStep[] {
+    const step = this.steps()[this.current()];
+    return step && lane.nodes.some((n) => n.id === step.node) ? [step] : [];
+  }
+
+  protected selectNode(id: string): void {
+    const index = this.steps().findIndex((s) => s.node === id);
+    if (index >= 0) this.current.set(index);
   }
 }

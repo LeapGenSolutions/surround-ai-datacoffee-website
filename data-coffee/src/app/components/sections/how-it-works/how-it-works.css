@@ -22,26 +22,30 @@
 .map-link i { position: absolute; inset: 0; background: linear-gradient(90deg, transparent, var(--primary), transparent); animation: flow 1.8s linear infinite; }
 @keyframes flow { from { transform: translateX(-100%); } to { transform: translateX(100%); } }
 
-/* Feature spotlight + step list */
-.flow-detail { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 22px; align-items: start; margin-top: 22px; }
-.spotlight { position: relative; padding: 26px 28px; overflow: hidden; border-radius: 16px; background: var(--brand-gradient); color: #fff; box-shadow: 0 24px 50px rgba(33, 20, 46, .16); }
-.spot-count { margin: 0; font-size: 11px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; opacity: .8; }
-.spotlight h3 { margin: 8px 0 10px; font-size: clamp(26px, 3vw, 34px); line-height: 1.1; letter-spacing: -.5px; }
-.spot-text { margin: 0; font-size: 15px; line-height: 1.55; opacity: .92; }
-.spot-win { display: flex; gap: 10px; align-items: flex-start; margin: 18px 0 0; padding: 12px 14px; border-radius: 10px; background: rgba(255, 255, 255, .14); font-size: 14px; font-weight: 700; line-height: 1.45; }
-.spot-win span { flex: 0 0 22px; height: 22px; display: grid; place-items: center; border-radius: 50%; background: #fff; color: var(--primary); font-size: 12px; }
-.spot-progress { display: flex; gap: 4px; margin-top: 20px; }
-.spot-progress i { flex: 1; height: 3px; border-radius: 2px; background: rgba(255, 255, 255, .25); transition: background .3s ease; }
-.spot-progress i.is-on { background: #fff; }
-.spotlight h3, .spot-text, .spot-win { animation: spot-in .35s ease both; }
-@keyframes spot-in { from { opacity: 0; transform: translateY(6px); } }
-@media (prefers-reduced-motion: reduce) { .spotlight h3, .spot-text, .spot-win { animation: none; } }
+/* Feature callout: a rail at the bottom of the map, under the active column, so it never covers a step */
+.system-map { padding-bottom: 150px; isolation: isolate; }
+.map-lane { position: relative; }
+/* Tint the active column down to its callout, tying the step to its feature */
+.map-lane.has-current::before { content: ""; position: absolute; z-index: -1; inset: -10px -10px -132px; border-radius: 14px; background: color-mix(in srgb, var(--primary) 7%, transparent); }
+.map-node.in-flow { cursor: pointer; }
+.node-feature { display: none; }
+.lane-callout { position: absolute; top: calc(100% + 18px); left: 0; z-index: 2; width: 280px; padding: 14px 16px; border-radius: 12px; background: var(--brand-gradient); color: #fff; box-shadow: 0 18px 40px rgba(33, 20, 46, .2); animation: callout-in .3s ease both; }
+.lane-callout::before { content: ""; position: absolute; top: -6px; left: 24px; width: 12px; height: 12px; background: #87317e; transform: rotate(45deg); }
+.lane-callout.callout-end { left: auto; right: 0; }
+.lane-callout.callout-end::before { left: auto; right: 24px; background: #5a4c88; }
+.lane-callout strong { display: flex; gap: 8px; align-items: center; font-size: 17px; line-height: 1.2; letter-spacing: -.2px; }
+.lane-callout em { flex: 0 0 22px; height: 22px; display: grid; place-items: center; border-radius: 50%; background: rgba(255, 255, 255, .2); font-size: 11px; font-style: normal; font-weight: 800; }
+.lane-callout span { display: flex; gap: 8px; align-items: flex-start; margin-top: 8px; font-size: 12.5px; font-weight: 600; line-height: 1.45; }
+.lane-callout i, .node-feature i { flex: 0 0 18px; height: 18px; display: grid; place-items: center; border-radius: 50%; background: #fff; color: var(--primary); font-size: 10px; font-style: normal; }
+@keyframes callout-in { from { opacity: 0; transform: translateY(6px); } }
+@media (prefers-reduced-motion: reduce) { .lane-callout { animation: none; } }
 
-.flow-steps { display: grid; grid-template-columns: repeat(2, 1fr); gap: 4px 12px; margin: 0; padding: 0; list-style: none; }
-.flow-steps button { display: flex; align-items: center; gap: 10px; width: 100%; padding: 9px 10px; font-weight: 600; border: 0; border-radius: 8px; background: transparent; color: var(--muted); font-size: 13px; line-height: 1.45; text-align: left; cursor: pointer; }
-.flow-steps span { flex: 0 0 22px; height: 22px; display: grid; place-items: center; border-radius: 50%; background: var(--soft); color: var(--primary); font-size: 11px; font-weight: 800; }
-.flow-steps li.is-current button { background: var(--soft); color: var(--ink); }
-.flow-steps li.is-current span { background: var(--brand-gradient); color: #fff; }
+/* Slim numbered progress (also the keyboard way through the steps) */
+.flow-steps { display: flex; gap: 6px; margin: 18px 0 0; padding: 0; list-style: none; }
+.flow-steps li { flex: 1; }
+.flow-steps button { width: 100%; padding: 8px 0 0; border: 0; border-top: 3px solid var(--line); background: transparent; color: var(--muted); font-size: 11px; font-weight: 800; cursor: pointer; transition: border-color .3s ease, color .3s ease; }
+.flow-steps li.is-done button { border-top-color: color-mix(in srgb, var(--primary) 45%, var(--line)); }
+.flow-steps li.is-current button { border-top-color: var(--primary); color: var(--primary); }
 
 .how-toggle { display: inline-flex; align-items: center; gap: 8px; margin-top: 18px; padding: 8px 14px; border: 1px solid var(--line); border-radius: 4px; background: var(--white); color: var(--green); font-size: 12px; font-weight: 700; transition: border-color .2s ease, background .2s ease; }
 .how-toggle:hover { border-color: var(--green); background: var(--soft); }
@@ -51,7 +55,14 @@
   .lane-nodes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .map-link { justify-self: center; width: 2px; height: 26px; margin: 8px 0; }
   .map-link i { background: linear-gradient(180deg, transparent, var(--primary), transparent); animation-name: flow-down; }
-  .flow-detail { grid-template-columns: 1fr; }
+  /* Stacked map: every in-flow step shows its feature inline, so nothing jumps */
+  .system-map { padding-bottom: 16px; }
+  .lane-callout, .map-lane.has-current::before { display: none; }
+  .map-node.in-flow { grid-column: 1 / -1; }
+  .map-node.in-flow .node-feature { display: block; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line); }
+  .node-feature strong { display: block; color: var(--primary); font-size: 15px; }
+  .node-feature span { display: flex; gap: 8px; align-items: flex-start; margin-top: 6px; color: var(--muted); font-size: 12.5px; line-height: 1.45; }
+  .node-feature i { background: var(--soft); }
 }
 @keyframes flow-down { from { transform: translateY(-100%); } to { transform: translateY(100%); } }
 
