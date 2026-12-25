@@ -20,7 +20,7 @@ export class CostPerformance {
     {
       cut: '-20%',
       title: 'Smart File Focus',
-      result: 'Reads only the exact matching pages — never pays to resend 100-page PDFs.',
+      result: 'Reads only the exact matching pages, so it never pays to resend 100-page PDFs.',
     },
     {
       cut: '-7%',
