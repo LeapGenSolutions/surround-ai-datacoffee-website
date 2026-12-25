@@ -95,7 +95,7 @@ export const COST_FUNNEL_STEPS: CostFunnelStep[] = [
     id: 'final',
     businessLabel: 'What you pay with DataCoffee',
     technicalLabel: 'Effective Billed Inference Footprint',
-    businessNote: 'Same or better answer quality — with 62% of wasted AI spend eliminated automatically',
+    businessNote: 'Same or better answer quality, with 62% of wasted AI spend eliminated automatically',
     technicalNote: '62% lower token footprint with higher citation accuracy and full W3C cost attribution',
     dropLabel: 'Only 38% billed',
     remainingPct: 38,
@@ -125,13 +125,13 @@ export const DEPARTMENT_VIEWS: DepartmentView[] = [
     headline: 'Replace 5 separate AI vendor bills with one predictable, governed platform.',
     beforeTitle: 'Without DataCoffee',
     beforePoints: [
-      'Paying $20–$30/seat across ChatGPT, Claude, and Gemini for overlapping employees',
+      'Paying $20 to $30/seat across ChatGPT, Claude, and Gemini for overlapping employees',
       'Zero visibility into which teams use AI or whether it delivers ROI',
-      'No spending guardrails — surprise bills when usage spikes',
+      'No spending guardrails, so surprise bills arrive when usage spikes',
     ],
     afterTitle: 'With DataCoffee',
     afterPoints: [
-      'One pooled platform for every model — pay for real work, not idle seats',
+      'One pooled platform for every model, so you pay for real work, not idle seats',
       'Live executive dashboard showing spend, savings, and adoption by department',
       'Automatic 60%+ reduction in wasted AI cost with hard monthly budgets',
     ],
@@ -139,7 +139,7 @@ export const DEPARTMENT_VIEWS: DepartmentView[] = [
     exampleOutcome: 'Instant executive summary with pooled spend breakdown and budget forecast.',
     kpis: [
       { value: '62%', label: 'Lower total AI spend' },
-      { value: '1 Bill', label: 'Instead of 4–6 vendors' },
+      { value: '1 Bill', label: 'Instead of 4 to 6 vendors' },
       { value: '< 30d', label: 'Typical payback time' },
     ],
   },
@@ -147,7 +147,7 @@ export const DEPARTMENT_VIEWS: DepartmentView[] = [
     id: 'sales-marketing',
     tab: 'Sales & Marketing',
     role: 'Revenue · Account Execs · Growth',
-    headline: 'Write sharper proposals from past winning deals — using the best AI for each task.',
+    headline: 'Write sharper proposals from past winning deals, using the best AI for each task.',
     beforeTitle: 'Without DataCoffee',
     beforePoints: [
       'Copy-pasting customer decks into consumer chat apps manually',
@@ -172,7 +172,7 @@ export const DEPARTMENT_VIEWS: DepartmentView[] = [
     id: 'legal-hr',
     tab: 'Legal, HR & Compliance',
     role: 'General Counsel · People Ops · Risk',
-    headline: 'Search policies and contracts safely — with automatic privacy redaction built in.',
+    headline: 'Search policies and contracts safely, with automatic privacy redaction built in.',
     beforeTitle: 'Without DataCoffee',
     beforePoints: [
       'Employees paste employee names, SSNs, or contract clauses into public AI tools',
@@ -211,7 +211,7 @@ export const DEPARTMENT_VIEWS: DepartmentView[] = [
       'Common team questions return from Smart Reuse instantaneously at $0 extra cost',
     ],
     examplePrompt: 'What is the escalation checklist for a Tier-2 regional warehouse outage?',
-    exampleOutcome: 'Instant answer pulled from the latest SOP — verified and ready in under a second.',
+    exampleOutcome: 'Instant answer pulled from the latest SOP, verified and ready in under a second.',
     kpis: [
       { value: '4×', label: 'Faster ticket answers' },
       { value: '99.99%', label: 'Always-on availability' },
@@ -385,7 +385,7 @@ export const BUSINESS_COMPARISON_ROWS: ComparisonRow[] = [
     chatAppOnly: 'Stuck on 1 vendor',
   },
   {
-    capability: 'Usable by Every Employee (Sales, Legal, Finance, Ops) — Not Just Coders',
+    capability: 'Usable by Every Employee (Sales, Legal, Finance, Ops), Not Just Coders',
     datacoffee: 'Complete team workspace',
     gatewayOnly: 'Developers only',
     inferenceOnly: 'Developers only',

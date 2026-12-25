@@ -26,7 +26,7 @@ const SIMPLE_SCENARIOS: SimpleScenario[] = [
     id: 'cache-hit',
     tab: 'Repeat Question',
     techTab: 'Semantic Cache Hit',
-    headline: 'Already answered for your team — returned instantly at $0 extra cost.',
+    headline: 'Already answered for your team, so it returns instantly at $0 extra cost.',
     takeaway: 'DataCoffee recognizes repeat questions inside your private workspace and answers immediately without calling a model again.',
     chips: ['No model call', '$0 extra AI cost', 'Private to your team'],
     steps: [
@@ -46,7 +46,7 @@ const SIMPLE_SCENARIOS: SimpleScenario[] = [
     id: 'optimized-route',
     tab: 'Private Document',
     techTab: 'Adaptive RAG & Redaction',
-    headline: 'Reads only the exact matching pages — and hides private details first.',
+    headline: 'Reads only the matching pages and hides private details first.',
     takeaway: 'Instead of paying to send a 100-page PDF, DataCoffee extracts only the key passages, strips sensitive names and keys, and cites every source.',
     chips: ['Fewer tokens sent', 'Private data masked', 'Clickable source proof'],
     steps: [
@@ -66,7 +66,7 @@ const SIMPLE_SCENARIOS: SimpleScenario[] = [
     id: 'provider-outage',
     tab: 'Model Busy / Down',
     techTab: '429 / 5xx Auto-Fallback',
-    headline: 'Primary model slows down — DataCoffee switches seamlessly to a backup.',
+    headline: 'When the primary model slows down, DataCoffee switches to a backup.',
     takeaway: 'DataCoffee detects the slowdown automatically, routes to an approved backup, and labels which model answered.',
     chips: ['Automatic switch', 'Approved backups only', 'Model always labelled'],
     steps: [

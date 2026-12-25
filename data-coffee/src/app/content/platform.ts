@@ -82,7 +82,7 @@ export const GATEWAY_SCENARIOS: GatewayScenario[] = [
     badge: '42ms · $0.00 upstream',
     headline: 'Repeat questions resolve before a provider is ever billed.',
     summary:
-      'DataCoffee embeds the incoming query, verifies workspace RBAC permissions, and returns a validated semantic cache match in 42ms — eliminating upstream token spend.',
+      'DataCoffee embeds the incoming query, verifies workspace RBAC permissions, and returns a validated semantic cache match in 42ms, eliminating upstream token spend.',
     telemetry: {
       ttft: '42 ms',
       tokensSent: '0 upstream',
@@ -95,7 +95,7 @@ export const GATEWAY_SCENARIOS: GatewayScenario[] = [
       { id: 'auth', stage: '01 Edge', label: 'Auth & Rate Limit', detail: 'Entra / API key + sliding-window quota', status: 'active', latencyMs: 6 },
       { id: 'redact', stage: '02 Guardrails', label: 'Presidio Redaction', detail: 'PII & secret scan passed cleanly', status: 'active', latencyMs: 9 },
       { id: 'cache', stage: '03 Optimization', label: 'Semantic Cache Lookup', detail: 'Scoped match found (0.96 cosine)', status: 'hit', latencyMs: 21 },
-      { id: 'router', stage: '04 Inference', label: 'Model Router', detail: 'Bypassed — zero upstream tokens burned', status: 'skipped', latencyMs: 0 },
+      { id: 'router', stage: '04 Inference', label: 'Model Router', detail: 'Bypassed: zero upstream tokens burned', status: 'skipped', latencyMs: 0 },
       { id: 'trace', stage: '05 Observe', label: 'Stream & OTel Trace', detail: 'Efficiency ledger + audit span recorded', status: 'active', latencyMs: 6 },
     ],
   },
@@ -163,7 +163,7 @@ export const PRODUCTION_BENTO: BentoFeature[] = [
     tag: 'Routing & Resilience',
     title: 'Multi-provider routing with automatic 429/5xx failover',
     description:
-      'Route across OpenAI, Anthropic, Google, xAI, and Azure AI Foundry through a unified gateway. When an upstream stalls or rate-limits, traffic shifts to an approved backup automatically — and always discloses which model answered.',
+      'Route across OpenAI, Anthropic, Google, xAI, and Azure AI Foundry through a unified gateway. When an upstream stalls or rate-limits, traffic shifts to an approved backup automatically and always discloses which model answered.',
     metric: '99.99% effective availability',
     span: 'wide',
     highlights: ['Zero silent switches', 'Model registry pinning', 'Latency-aware selection'],
@@ -290,7 +290,7 @@ export const USE_CASES: UseCaseItem[] = [
     eyebrow: 'Extensible Automation',
     headline: 'Run tool-calling agents with OAuth 2.1 MCP servers, jobs, and human handoffs.',
     description:
-      'Equip agents with discovered MCP tools, autonomous deep research, scheduled triggers, and Databricks GPU/ETL pipelines — all monitored in one operational trace dashboard.',
+      'Equip agents with discovered MCP tools, autonomous deep research, scheduled triggers, and Databricks GPU/ETL pipelines, all monitored in one operational trace dashboard.',
     pipeline: ['Trigger / Event', 'MCP Tool Discovery', 'Multi-Model Execution', 'Guardrail Check', 'Handoff / Audit'],
     metrics: [
       { value: 'OAuth 2.1', label: 'PKCE + DCR MCP auth' },
