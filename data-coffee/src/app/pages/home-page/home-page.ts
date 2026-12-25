@@ -4,17 +4,17 @@ import { DepartmentViews } from '../../components/sections/department-views/depa
 import { HeroSection } from '../../components/sections/hero-section/hero-section';
 import { HowItWorks } from '../../components/sections/how-it-works/how-it-works';
 import { ProductionBento } from '../../components/sections/production-bento/production-bento';
-import { UsageDashboard } from '../../components/sections/usage-dashboard/usage-dashboard';
+import { ProductTour } from '../../components/sections/product-tour/product-tour';
 import { WorkspaceModel } from '../../components/sections/workspace-model/workspace-model';
 
 @Component({
   imports: [
     HeroSection,
+    ProductTour,
     DepartmentViews,
     ProductionBento,
     HowItWorks,
     WorkspaceModel,
-    UsageDashboard,
     ClosingCta,
   ],
   selector: 'app-home-page',

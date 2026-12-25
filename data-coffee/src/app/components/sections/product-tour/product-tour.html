@@ -1,0 +1,51 @@
+<section class="tour" id="product" aria-labelledby="tour-title">
+  <div class="wrap">
+    <h2 class="section-heading" id="tour-title">See DataCoffee at work.</h2>
+
+    <div class="tour-tabs" role="tablist" aria-label="Product tour" (keydown)="onKeydown($event)">
+      @for (stop of stops; track stop.id; let i = $index) {
+        <button
+          #tab
+          type="button"
+          role="tab"
+          [id]="'tour-tab-' + stop.id"
+          [attr.aria-controls]="'tour-panel-' + stop.id"
+          [attr.aria-selected]="active() === i"
+          [tabindex]="active() === i ? 0 : -1"
+          (click)="active.set(i)"
+        >{{ stop.tab }}</button>
+      }
+    </div>
+
+    @for (stop of stops; track stop.id; let i = $index) {
+      <div
+        class="tour-panel"
+        role="tabpanel"
+        [id]="'tour-panel-' + stop.id"
+        [attr.aria-labelledby]="'tour-tab-' + stop.id"
+        [hidden]="active() !== i"
+      >
+        <div class="tour-copy">
+          <div>
+            <h3>{{ stop.headline }}</h3>
+            <p>{{ stop.text }}</p>
+          </div>
+          <ul>
+            @for (point of stop.points; track point) {
+              <li>{{ point }}</li>
+            }
+          </ul>
+        </div>
+        <picture class="tour-screen">
+          <source media="(max-width: 720px)" [srcset]="'media/product/' + stop.id + '-phone.webp'" width="860" height="1240" />
+          <img [src]="'media/product/' + stop.id + '.webp'" [alt]="stop.alt" width="1920" height="1200" loading="lazy" decoding="async" />
+        </picture>
+      </div>
+    }
+
+    <div class="tour-foot">
+      <p>Real DataCoffee screens, shown with sample data.</p>
+      <a class="button" routerLink="/demo" href="/demo">Get a Demo <span aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+</section>
