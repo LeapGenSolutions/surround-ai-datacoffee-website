@@ -1,5 +1,4 @@
 import { Component, computed, input, signal } from '@angular/core';
-import { RouterLink } from '@angular/router';
 import { GATEWAY_SCENARIOS, type GatewayScenarioId } from '../../../content/platform';
 import { SectionHeader } from '../../ui/section-header/section-header';
 
@@ -26,14 +25,14 @@ const SIMPLE_SCENARIOS: SimpleScenario[] = [
     id: 'cache-hit',
     tab: 'Repeat Question',
     techTab: 'Semantic Cache Hit',
-    headline: 'Already answered for your team, so it returns instantly at $0 extra cost.',
+    headline: 'Already answered for your team, so you do not pay for it twice.',
     takeaway: 'DataCoffee recognizes repeat questions inside your private workspace and answers immediately without calling a model again.',
-    chips: ['No model call', '$0 extra AI cost', 'Private to your team'],
+    chips: ['No model call', 'No new AI cost', 'Private to your team'],
     steps: [
       { num: '01', label: 'Employee Asks', sub: 'Everyday question', state: 'normal' },
       { num: '02', label: 'Team Memory', sub: 'Match found ✓', state: 'good' },
-      { num: '03', label: 'AI Model', sub: 'Skipped ($0 billed)', state: 'skipped' },
-      { num: '04', label: 'Instant Answer', sub: 'Delivered in 0.04s', state: 'good' },
+      { num: '03', label: 'AI Model', sub: 'Skipped, no cost', state: 'skipped' },
+      { num: '04', label: 'Saved Answer', sub: 'From your own team', state: 'good' },
     ],
     techSteps: [
       { num: '01', label: 'Gateway Edge', sub: 'Auth + rate limit', state: 'normal' },
@@ -73,7 +72,7 @@ const SIMPLE_SCENARIOS: SimpleScenario[] = [
       { num: '01', label: 'Employee Asks', sub: 'Peak traffic hour', state: 'normal' },
       { num: '02', label: 'Primary Model', sub: 'Busy / slow ✕', state: 'warn' },
       { num: '03', label: 'Backup Model', sub: 'Auto-switched ✓', state: 'good' },
-      { num: '04', label: 'Smooth Answer', sub: 'Zero interruption', state: 'good' },
+      { num: '04', label: 'Smooth Answer', sub: 'Work continues', state: 'good' },
     ],
     techSteps: [
       { num: '01', label: 'Gateway Edge', sub: 'Policy verified', state: 'normal' },
@@ -85,7 +84,7 @@ const SIMPLE_SCENARIOS: SimpleScenario[] = [
 ];
 
 @Component({
-  imports: [RouterLink, SectionHeader],
+  imports: [SectionHeader],
   selector: 'app-gateway-visualizer',
   templateUrl: './gateway-visualizer.html',
   styleUrl: './gateway-visualizer.css',

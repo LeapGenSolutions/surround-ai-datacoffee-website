@@ -1,23 +1,32 @@
 <section class="plat-hero">
   <div class="wrap">
     <p class="eyebrow">DataCoffee Platform</p>
-    <h1>Infrastructure engineered for routing, customization, and token efficiency.</h1>
+    <h1>Lower AI cost, private data, and work that keeps moving.</h1>
     <p class="plat-intro">
-      DataCoffee combines a multi-provider AI gateway, dedicated Azure AI Foundry deployments, three-layer token optimization, and W3C/OpenTelemetry observability. It is ready for both engineering teams and business workspaces.
+      DataCoffee sits between your team and the AI models. It reuses answers, hides private details, and switches to a backup when a model is down.
     </p>
     <div class="plat-actions">
-      <a class="button" routerLink="/demo" href="/demo">Schedule architecture walkthrough <span aria-hidden="true">↗</span></a>
+      <a class="button" routerLink="/demo" href="/demo">Get a Demo <span aria-hidden="true">↗</span></a>
       <a class="text-link" routerLink="/enterprise" href="/enterprise">See enterprise controls <span aria-hidden="true">→</span></a>
     </div>
   </div>
 </section>
 
-<app-gateway-visualizer mode="technical" />
+<div class="plat-view">
+  <div class="wrap plat-view-row">
+    <p>{{ technical() ? 'You are reading the technical version.' : 'Need the details for your IT team?' }}</p>
+    <button type="button" (click)="technical.set(!technical())">
+      {{ technical() ? 'Show the business view' : 'Show the technical view' }}
+    </button>
+  </div>
+</div>
+
+<app-gateway-visualizer [mode]="technical() ? 'technical' : 'business'" />
 
 <section class="pillars-section">
   <div class="wrap">
     <div class="pillars-grid">
-      @for (pillar of pillars; track pillar.eyebrow) {
+      @for (pillar of pillars(); track pillar.eyebrow) {
         <article class="pillar-card enter">
           <div class="pillar-top">
             <p class="eyebrow">{{ pillar.eyebrow }}</p>

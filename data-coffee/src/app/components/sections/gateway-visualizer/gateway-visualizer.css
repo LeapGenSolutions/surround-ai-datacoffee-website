@@ -22,10 +22,6 @@
   max-width: 560px;
 }
 
-.gw-section.is-embedded .gw-more {
-  margin-bottom: 4px;
-}
-
 .gw-section.is-embedded .gw-top {
   padding: 14px 18px;
 }
@@ -48,10 +44,6 @@
   align-items: flex-end;
   justify-content: space-between;
   gap: 16px;
-}
-
-.gw-more {
-  margin-bottom: 36px;
 }
 
 .gw-shell {

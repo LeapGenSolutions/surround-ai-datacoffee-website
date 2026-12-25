@@ -2,7 +2,8 @@ import express from 'express';
 import type { Request, Response } from 'express';
 import { resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { DemoStore, type DemoRequestInput } from './demo-store.ts';
+import { DemoStore } from './demo-store.ts';
+import { INVALID_REQUEST, parseDemoRequest } from '../api/src/demo-request.js';
 
 const projectRoot = resolve(fileURLToPath(new URL('.', import.meta.url)), '..');
 const browserOutput = resolve(projectRoot, 'dist/data-coffee/browser');
@@ -28,30 +29,14 @@ export function createApp({ demoStore, staticDirectory = browserOutput }: AppOpt
   });
 
   app.post('/api/demo', (request: Request, response: Response) => {
-    const body = request.body as Record<string, unknown> | undefined;
-    const { name, email, company, message = '' } = body ?? {};
-    const normalized = {
-      name: typeof name === 'string' ? name.trim() : '',
-      email: typeof email === 'string' ? email.trim() : '',
-      company: typeof company === 'string' ? company.trim() : '',
-      message: typeof message === 'string' ? message.trim() : null,
-    };
-    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-    if (
-      !normalized.name || normalized.name.length > 150
-      || !emailPattern.test(normalized.email) || normalized.email.length > 254
-      || !normalized.company || normalized.company.length > 200
-      || normalized.message === null || normalized.message.length > 2000
-    ) {
-      response.status(400).json({
-        error: 'Enter your name, a valid email address, and your company. Keep the message under 2,000 characters.',
-      });
+    const demoRequest = parseDemoRequest(request.body);
+    if (!demoRequest) {
+      response.status(400).json({ error: INVALID_REQUEST });
       return;
     }
 
     try {
-      const savedRequest = demoStore.createRequest(normalized as DemoRequestInput);
+      const savedRequest = demoStore.createRequest(demoRequest);
       response.status(201).json({
         id: savedRequest.id,
         message: `Thanks, ${savedRequest.name}. Your demo request has been saved.`,

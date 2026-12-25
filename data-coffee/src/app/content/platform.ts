@@ -402,7 +402,67 @@ export const COMPARISON_ROWS: ComparisonRow[] = [
   },
 ];
 
-export const PLATFORM_PILLARS = [
+export interface PlatformPillar {
+  eyebrow: string;
+  title: string;
+  summary: string;
+  bullets: string[];
+  metricLabel: string;
+  metricValue: string;
+}
+
+export const BUSINESS_PILLARS: PlatformPillar[] = [
+  {
+    eyebrow: 'Stay online',
+    title: 'Work continues when a model is down',
+    summary: 'Your team uses the leading AI models in one place. If one is busy or down, an approved backup answers.',
+    bullets: [
+      'You always see which model answered',
+      'You choose which models each team can use',
+      'Pay through us or use your own provider accounts',
+    ],
+    metricLabel: 'If a model fails',
+    metricValue: 'Auto-switch',
+  },
+  {
+    eyebrow: 'Spend less',
+    title: 'Stop paying twice for the same answer',
+    summary: 'Repeat questions and oversized files waste AI budget. DataCoffee trims both before a model is called.',
+    bullets: [
+      'Repeat answers are reused inside your team',
+      'Only the pages that matter are sent',
+      'Long chats are shortened automatically',
+    ],
+    metricLabel: 'Ways to cut waste',
+    metricValue: '3',
+  },
+  {
+    eyebrow: 'Protect your data',
+    title: 'Run it inside your own cloud',
+    summary: 'Use hosted models, or keep everything in your own Azure environment. The workspace stays the same for your team.',
+    bullets: [
+      'Private models in your Azure account',
+      'Names and keys hidden before a request leaves',
+      'Ready-made setup files for your IT team',
+    ],
+    metricLabel: 'Where it can run',
+    metricValue: 'Your Azure',
+  },
+  {
+    eyebrow: 'Stay in control',
+    title: 'Know what AI costs and who uses it',
+    summary: 'Each request records its cost, the model that answered, and the sources behind the answer.',
+    bullets: [
+      'Spend by team and by model',
+      'Budget limits for each workspace',
+      'One dashboard for usage and system health',
+    ],
+    metricLabel: 'Every request',
+    metricValue: 'Recorded',
+  },
+];
+
+export const PLATFORM_PILLARS: PlatformPillar[] = [
   {
     eyebrow: '01 · Intelligent Gateway',
     title: 'Multi-model routing, pinning & automatic fallback',

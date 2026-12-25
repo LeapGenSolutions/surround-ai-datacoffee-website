@@ -4,12 +4,12 @@ import { PRODUCT_SIGN_IN_URL, PRODUCT_SIGN_UP_URL, redirectTo } from './product-
 export const routes: Routes = [
 	{
 		path: '',
-		title: 'DataCoffee | AI Gateway, Optimization & Team Workspace',
+		title: 'DataCoffee | One AI hub for your whole company',
 		loadComponent: () => import('./pages/home-page/home-page').then((page) => page.HomePage),
 	},
 	{
 		path: 'platform',
-		title: 'Platform | Routing, Optimization & Observability | DataCoffee',
+		title: 'Platform | Lower AI cost, private data, backup models | DataCoffee',
 		loadComponent: () => import('./pages/platform-page/platform-page').then((page) => page.PlatformPage),
 	},
 	{

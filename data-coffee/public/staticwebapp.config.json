@@ -42,6 +42,9 @@
       "rewrite": "/index.html"
     }
   ],
+  "platform": {
+    "apiRuntime": "node:22"
+  },
   "responseOverrides": {
     "404": {
       "rewrite": "/index.html",
