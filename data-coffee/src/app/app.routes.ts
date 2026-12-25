@@ -4,8 +4,28 @@ import { PRODUCT_SIGN_IN_URL, PRODUCT_SIGN_UP_URL, redirectTo } from './product-
 export const routes: Routes = [
 	{
 		path: '',
-		title: 'DataCoffee | Every model. One workspace.',
+		title: 'DataCoffee | AI Gateway, Optimization & Team Workspace',
 		loadComponent: () => import('./pages/home-page/home-page').then((page) => page.HomePage),
+	},
+	{
+		path: 'platform',
+		title: 'Platform | Routing, Optimization & Observability | DataCoffee',
+		loadComponent: () => import('./pages/platform-page/platform-page').then((page) => page.PlatformPage),
+	},
+	{
+		path: 'models',
+		title: 'Models & Benchmarks | DataCoffee',
+		loadComponent: () => import('./pages/models-page/models-page').then((page) => page.ModelsPage),
+	},
+	{
+		path: 'developers',
+		title: 'Developers & Gateway API | DataCoffee',
+		loadComponent: () => import('./pages/developers-page/developers-page').then((page) => page.DevelopersPage),
+	},
+	{
+		path: 'enterprise',
+		title: 'Enterprise Infrastructure & Governance | DataCoffee',
+		loadComponent: () => import('./pages/enterprise-page/enterprise-page').then((page) => page.EnterprisePage),
 	},
 	{
 		path: 'how-it-works-detail',

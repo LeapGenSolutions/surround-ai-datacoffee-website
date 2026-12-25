@@ -1,0 +1,31 @@
+<section class="bento-section" id="built-for-production">
+  <div class="wrap">
+    <div class="bento-top">
+      <app-section-header
+        [eyebrow]="isBusiness() ? '' : 'Built for Production'"
+        [heading]="isBusiness() ? 'Lower bills, private data, zero outages, and clear oversight.' : 'Everything an AI gateway, inference stack, and control plane needs.'"
+      />
+      <a class="text-link bento-link" routerLink="/developers" href="/developers">
+        {{ isBusiness() ? 'Explore technical specs & APIs' : 'Read API & SDK guides' }} <span aria-hidden="true">→</span>
+      </a>
+    </div>
+
+    <div class="bento-grid">
+      @for (item of items(); track item.id) {
+        <article class="bento-tile enter" [class.is-wide]="item.span === 'wide'">
+          <div class="bento-tile-top">
+            <span class="bento-tag">{{ item.tag }}</span>
+            <span class="bento-metric">{{ item.metric }}</span>
+          </div>
+          <h3>{{ item.title }}</h3>
+          <p>{{ item.description }}</p>
+          <ul class="bento-chips">
+            @for (hl of item.highlights; track hl) {
+              <li>{{ hl }}</li>
+            }
+          </ul>
+        </article>
+      }
+    </div>
+  </div>
+</section>

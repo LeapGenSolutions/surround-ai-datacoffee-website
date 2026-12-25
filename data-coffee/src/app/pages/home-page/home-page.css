@@ -1,0 +1,32 @@
+.wide-flow-band {
+  padding: 64px 0;
+  background: var(--white);
+}
+
+.wide-wrap {
+  width: min(1680px, calc(100% - 48px));
+  margin-inline: auto;
+}
+
+.wide-flow-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.24fr) minmax(0, 0.96fr);
+  gap: 36px;
+  align-items: center;
+}
+
+@media (max-width: 1120px) {
+  .wide-flow-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+}
+
+@media (max-width: 720px) {
+  .wide-wrap {
+    width: calc(100% - 36px);
+  }
+  .wide-flow-band {
+    padding: 48px 0;
+  }
+}

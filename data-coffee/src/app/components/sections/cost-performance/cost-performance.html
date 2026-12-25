@@ -1,0 +1,60 @@
+<section class="cp-section" id="optimization">
+  <div class="wrap">
+    <div class="cp-top-row">
+      <app-section-header
+        [eyebrow]="mode() === 'technical' ? 'Three-Layer Token Optimization' : ''"
+        [heading]="mode() === 'technical' ? 'Cut billable token volume by up to 62% automatically.' : 'Save $62 on every $100 of company AI spend.'"
+      />
+      @if (mode() === 'business') {
+        <a class="text-link cp-more" routerLink="/platform" href="/platform">
+          See technical breakdown <span aria-hidden="true">→</span>
+        </a>
+      }
+    </div>
+
+    <div class="spend-showcase enter">
+      <!-- Simple, Visual, Result-Oriented Before vs After Spend Bar -->
+      <div class="spend-hero">
+        <div class="spend-bars">
+          <div class="spend-row">
+            <div class="spend-label">
+              <span>{{ mode() === 'technical' ? 'Direct Unoptimized API Spend' : 'Typical Company AI Spend' }}</span>
+              <strong>$100</strong>
+            </div>
+            <div class="spend-track">
+              <div class="spend-fill is-raw" style="width: 100%">100%</div>
+            </div>
+          </div>
+
+          <div class="spend-row">
+            <div class="spend-label">
+              <span>{{ mode() === 'technical' ? 'With DataCoffee Gateway Optimization' : 'With DataCoffee' }}</span>
+              <strong class="is-win">$38</strong>
+            </div>
+            <div class="spend-track">
+              <div class="spend-fill is-dc" style="width: 38%">38%</div>
+              <span class="saved-span">← 62% Saved Automatically →</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="spend-callout">
+          <small>{{ mode() === 'technical' ? 'NET TOKEN REDUCTION' : 'RESULT' }}</small>
+          <b>62% Less</b>
+          <span>{{ mode() === 'technical' ? 'Same or higher grounded accuracy' : 'Faster answers, one lower bill' }}</span>
+        </div>
+      </div>
+
+      <!-- 3 Crisp Result Pillars -->
+      <div class="savings-grid">
+        @for (item of (mode() === 'technical' ? technicalSavings : businessSavings); track item.title) {
+          <article class="saving-tile">
+            <span class="saving-cut">{{ item.cut }}</span>
+            <h3>{{ item.title }}</h3>
+            <p>{{ item.result }}</p>
+          </article>
+        }
+      </div>
+    </div>
+  </div>
+</section>

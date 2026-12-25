@@ -1,0 +1,66 @@
+<section class="uc-section" id="use-cases">
+  <div class="wrap">
+    <app-section-header
+      eyebrow="Where Teams Deploy DataCoffee"
+      heading="From high-throughput AI backends to org-wide workspaces."
+      intro="Whether you are scaling a developer inference layer or giving every department safe access to frontier models, one architecture powers both."
+    />
+
+    <div class="uc-tabs" role="tablist" aria-label="Use cases">
+      @for (item of cases; track item.id) {
+        <button
+          type="button"
+          role="tab"
+          class="uc-tab"
+          [class.is-active]="activeId() === item.id"
+          [attr.aria-selected]="activeId() === item.id"
+          (click)="select(item.id)"
+        >
+          {{ item.tab }}
+        </button>
+      }
+    </div>
+
+    @if (current(); as uc) {
+      <div class="uc-panel enter">
+        <div class="uc-copy">
+          <p class="uc-eyebrow">{{ uc.eyebrow }}</p>
+          <h3>{{ uc.headline }}</h3>
+          <p class="uc-desc">{{ uc.description }}</p>
+
+          <ul class="uc-list">
+            @for (cap of uc.capabilities; track cap) {
+              <li>{{ cap }}</li>
+            }
+          </ul>
+
+          <div class="uc-actions">
+            <a class="button" routerLink="/demo" href="/demo">See this workflow live <span aria-hidden="true">↗</span></a>
+            <a class="text-link" routerLink="/enterprise" href="/enterprise">Enterprise architecture <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+
+        <div class="uc-visual">
+          <p class="uc-vis-label">Execution Pipeline</p>
+          <ol class="uc-pipe">
+            @for (step of uc.pipeline; track step; let i = $index) {
+              <li>
+                <span>0{{ i + 1 }}</span>
+                <b>{{ step }}</b>
+              </li>
+            }
+          </ol>
+
+          <div class="uc-metrics">
+            @for (m of uc.metrics; track m.label) {
+              <div>
+                <strong>{{ m.value }}</strong>
+                <small>{{ m.label }}</small>
+              </div>
+            }
+          </div>
+        </div>
+      </div>
+    }
+  </div>
+</section>

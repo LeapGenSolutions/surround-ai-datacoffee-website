@@ -1,17 +1,80 @@
 <section class="hero">
-	<div class="wrap hero-grid">
-		<div class="hero-copy enter">
-			<p class="eyebrow"><span class="status-dot"></span> Every model. One workspace.</p>
-			<h1>One brew of every AI model</h1>
-			<p class="hero-description">Chat with every model, search your documents, and work together in shared team spaces. Every answer shows which model wrote it and which files it came from.</p>
-			<div class="hero-actions"><a class="button" routerLink="/demo" href="/demo">Get a Demo <span aria-hidden="true">↗</span></a><a class="text-link" routerLink="/" fragment="features">Explore the workspace <span aria-hidden="true">→</span></a></div>
-			<ul class="hero-facts" aria-label="At a glance">
-				<li><b>4</b><span>AI providers in one chat</span></li>
-				<li><b>Auto</b><span>fallback if a model is down</span></li>
-				<li><b>Azure</b><span>keeps your files and history</span></li>
-			</ul>
-		</div>
-		<video class="hero-video enter enter-later" autoplay loop muted [muted]="true" playsinline preload="auto" poster="/media/hero-poster.jpg" aria-label="DataCoffee AI workspace demo" src="/hero-animation.mp4"></video>
-		
-	</div>
+  <div class="wrap hero-grid">
+    <div class="hero-copy enter">
+      <h1>One AI hub for your whole company — <em>faster, safer, and 60% cheaper</em>.</h1>
+      <p class="hero-description">
+        Unite every AI model, your company files, and every team inside one secure workspace. Cut wasted spend automatically and keep work flowing without interruptions.
+      </p>
+      <div class="hero-actions">
+        <a class="button" routerLink="/demo" href="/demo">Get a Demo <span aria-hidden="true">↗</span></a>
+        <a class="button button-outline" routerLink="/platform" href="/platform">See how it works <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+
+    <!-- Clean, Simple, Airy Hero Flow Chart -->
+    <div class="hero-flow-card enter enter-later" aria-label="Flow chart contrasting separate AI tools without DataCoffee versus one unified hub with DataCoffee">
+      <!-- Compact Before Strip -->
+      <div class="hf-before">
+        <span class="hf-tag is-warn">Without DataCoffee</span>
+        <div class="hf-before-flow">
+          <span>Teams &amp; Files</span>
+          <i aria-hidden="true">→</i>
+          <span>Separate Models</span>
+          <i aria-hidden="true">→</i>
+          <b>Full Cost · Data Risk · Outages</b>
+        </div>
+      </div>
+
+      <!-- Main Simple After Flow -->
+      <div class="hf-after">
+        <div class="hf-after-head">
+          <span class="hf-tag is-good">With DataCoffee</span>
+          <span class="hf-after-sub">One unified layer</span>
+        </div>
+
+        <div class="hf-diagram">
+          <!-- Column 1: Input -->
+          <div class="hf-col hf-input">
+            <div class="hf-node">
+              <strong>Your Teams</strong>
+              <small>One workspace</small>
+            </div>
+            <div class="hf-node">
+              <strong>Your Files</strong>
+              <small>Docs &amp; apps</small>
+            </div>
+          </div>
+
+          <div class="hf-arrow" aria-hidden="true"><i></i></div>
+
+          <!-- Column 2: DataCoffee Hub -->
+          <div class="hf-hub">
+            <span class="hf-hub-name">DataCoffee</span>
+            <ul>
+              <li>Smart Reuse</li>
+              <li>Privacy Shield</li>
+              <li>Auto-Backup</li>
+            </ul>
+          </div>
+
+          <div class="hf-arrow" aria-hidden="true"><i></i></div>
+
+          <!-- Column 3: Generic Models -->
+          <div class="hf-col hf-models">
+            <div class="hf-model">Model 1</div>
+            <div class="hf-model">Model 2</div>
+            <div class="hf-model">Model 3</div>
+            <div class="hf-model is-private">Private Cloud</div>
+          </div>
+        </div>
+
+        <!-- Clean Outcome Strip -->
+        <div class="hf-result">
+          <span><b>-62%</b> Lower Spend</span>
+          <span><b>Private</b> &amp; Cited</span>
+          <span><b>99.99%</b> Always On</span>
+        </div>
+      </div>
+    </div>
+  </div>
 </section>

@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://nice-bush-03e07f10f.4.azurestaticapps.net/</loc></url>
+  <url><loc>https://nice-bush-03e07f10f.4.azurestaticapps.net/platform</loc></url>
+  <url><loc>https://nice-bush-03e07f10f.4.azurestaticapps.net/models</loc></url>
+  <url><loc>https://nice-bush-03e07f10f.4.azurestaticapps.net/developers</loc></url>
+  <url><loc>https://nice-bush-03e07f10f.4.azurestaticapps.net/enterprise</loc></url>
   <url><loc>https://nice-bush-03e07f10f.4.azurestaticapps.net/why</loc></url>
   <url><loc>https://nice-bush-03e07f10f.4.azurestaticapps.net/how-it-works-detail</loc></url>
   <url><loc>https://nice-bush-03e07f10f.4.azurestaticapps.net/faq</loc></url>

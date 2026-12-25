@@ -1,6 +1,22 @@
 {
   "routes": [
     {
+      "route": "/platform",
+      "rewrite": "/index.html"
+    },
+    {
+      "route": "/models",
+      "rewrite": "/index.html"
+    },
+    {
+      "route": "/developers",
+      "rewrite": "/index.html"
+    },
+    {
+      "route": "/enterprise",
+      "rewrite": "/index.html"
+    },
+    {
       "route": "/why",
       "rewrite": "/index.html"
     },

@@ -64,7 +64,19 @@ export function createApp({ demoStore, staticDirectory = browserOutput }: AppOpt
 
   if (staticDirectory) {
     app.use(express.static(staticDirectory));
-    const appRoutes = new Set(['/', '/why', '/how-it-works-detail', '/faq', '/demo', '/signin', '/signup']);
+    const appRoutes = new Set([
+      '/',
+      '/platform',
+      '/models',
+      '/developers',
+      '/enterprise',
+      '/why',
+      '/how-it-works-detail',
+      '/faq',
+      '/demo',
+      '/signin',
+      '/signup',
+    ]);
     app.get(/^(?!\/api\/).*/, (request: Request, response: Response) => {
       const path = request.path.replace(/\/+$/, '') || '/';
       response.status(appRoutes.has(path) ? 200 : 404).sendFile(resolve(staticDirectory, 'index.html'));

@@ -1,0 +1,9 @@
+<div class="sec-head enter" [class.is-center]="align() === 'center'" [class.is-dark]="tone() === 'dark'">
+  @if (eyebrow()) {
+    <p class="eyebrow">{{ eyebrow() }}</p>
+  }
+  <h2 class="section-heading">{{ heading() }}</h2>
+  @if (intro()) {
+    <p class="section-intro">{{ intro() }}</p>
+  }
+</div>

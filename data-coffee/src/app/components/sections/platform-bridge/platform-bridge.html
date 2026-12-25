@@ -1,0 +1,66 @@
+<section class="pyramid-section" [class.is-embedded]="embedded()" id="architecture-layers" aria-label="Three-layer platform pyramid">
+  <div [class.wrap]="!embedded()" class="pyr-outer">
+    <div class="pyramid-card enter">
+      <svg
+        class="pyramid-svg"
+        viewBox="0 0 600 364"
+        role="img"
+        aria-label="Triangle hierarchy pyramid: Layer 1 Team Workspace at the apex, Layer 2 DataCoffee Smart Core in the middle, Layer 3 Models, Private Cloud and Audit at the base"
+      >
+        <defs>
+          <linearGradient id="pyrTopFill" x1="50%" y1="0%" x2="50%" y2="100%">
+            <stop offset="0%" stop-color="#f7edf9" />
+            <stop offset="100%" stop-color="#ecdcf2" />
+          </linearGradient>
+          <linearGradient id="pyrMidFill" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#87317e" />
+            <stop offset="100%" stop-color="#315c87" />
+          </linearGradient>
+          <linearGradient id="pyrBaseFill" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#221533" />
+            <stop offset="100%" stop-color="#120b1c" />
+          </linearGradient>
+          <filter id="pyrShadow" x="-8%" y="-8%" width="116%" height="122%">
+            <feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#21142e" flood-opacity="0.14" />
+          </filter>
+        </defs>
+
+        <!-- SLICE 1: TRUE APEX TRIANGLE (y: 12 -> 124) -->
+        <g class="pyr-slice" filter="url(#pyrShadow)">
+          <polygon points="300,12 393,124 207,124" fill="url(#pyrTopFill)" stroke="#b67eb2" stroke-width="1.5" stroke-linejoin="round" />
+          <text x="300" y="72" text-anchor="middle" class="p-kicker-top">WORKSPACE</text>
+          <text x="300" y="92" text-anchor="middle" class="p-title-top">
+            {{ isBusiness() ? 'Every Team' : 'Workspace UI' }}
+          </text>
+          <text x="300" y="110" text-anchor="middle" class="p-sub-top">
+            {{ isBusiness() ? 'Chat · Files · Voice' : 'Chat · Docs · Arena' }}
+          </text>
+        </g>
+
+        <!-- SLICE 2: MIDDLE TRAPEZOID (y: 132 -> 236) -->
+        <g class="pyr-slice" filter="url(#pyrShadow)">
+          <polygon points="200,132 400,132 487,236 113,236" fill="url(#pyrMidFill)" stroke="#d99cd3" stroke-width="1.2" stroke-linejoin="round" />
+          <text x="300" y="164" text-anchor="middle" class="p-kicker-mid">SMART CORE</text>
+          <text x="300" y="191" text-anchor="middle" class="p-title-white">
+            {{ isBusiness() ? 'DataCoffee Smart Layer' : 'Optimization & Guardrails' }}
+          </text>
+          <text x="300" y="216" text-anchor="middle" class="p-sub-mid">
+            {{ isBusiness() ? 'Smart Reuse  ·  Privacy Shield  ·  Auto-Backup  ·  Budgets' : 'Semantic Cache  ·  Presidio PII  ·  429 Failover  ·  OTel' }}
+          </text>
+        </g>
+
+        <!-- SLICE 3: BASE FOUNDATION TRAPEZOID (y: 244 -> 348) -->
+        <g class="pyr-slice" filter="url(#pyrShadow)">
+          <polygon points="107,244 493,244 580,348 20,348" fill="url(#pyrBaseFill)" stroke="#3e2d54" stroke-width="1.4" stroke-linejoin="round" />
+          <text x="300" y="276" text-anchor="middle" class="p-kicker-base">FOUNDATION</text>
+          <text x="300" y="303" text-anchor="middle" class="p-title-white">
+            {{ isBusiness() ? 'Models, Private Cloud & Audit' : 'Multi-Provider Gateway, Azure Bicep & MCP' }}
+          </text>
+          <text x="300" y="328" text-anchor="middle" class="p-sub-base">
+            {{ isBusiness() ? '50+ AI Models   ·   Private Azure Cloud   ·   Connected Apps   ·   Full Audit Trail' : 'Unified SSE API   ·   Azure AI Foundry   ·   OAuth 2.1 MCP   ·   Key Vault RBAC' }}
+          </text>
+        </g>
+      </svg>
+    </div>
+  </div>
+</section>

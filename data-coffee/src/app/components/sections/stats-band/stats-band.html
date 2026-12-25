@@ -1,0 +1,13 @@
+<section class="stats-band" aria-label="Platform performance metrics">
+  <div class="wrap">
+    <div class="stats-grid">
+      @for (stat of stats; track stat.id) {
+        <article class="stat-cell enter">
+          <strong class="stat-value">{{ formatStat(stat) }}</strong>
+          <span class="stat-label">{{ stat.label }}</span>
+          <small class="stat-detail">{{ stat.detail }}</small>
+        </article>
+      }
+    </div>
+  </div>
+</section>

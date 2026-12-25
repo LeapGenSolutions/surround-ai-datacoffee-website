@@ -1,0 +1,60 @@
+<section class="catalog-preview" id="models-preview">
+  <div class="wrap">
+    <div class="cp-head">
+      <app-section-header heading="The right AI for every job — without extra subscriptions." />
+      <a class="button cp-all-btn" routerLink="/models" href="/models">
+        See all 50+ models <span aria-hidden="true">→</span>
+      </a>
+    </div>
+
+    <div class="cp-filters" role="group" aria-label="Filter models">
+      @for (cat of categories; track cat.id) {
+        <button
+          type="button"
+          class="cp-chip"
+          [class.is-active]="selectedCategory() === cat.id"
+          [attr.aria-pressed]="selectedCategory() === cat.id"
+          (click)="selectCategory(cat.id)"
+        >
+          {{ cat.label }}
+        </button>
+      }
+    </div>
+
+    <div class="cp-grid">
+      @for (model of visibleModels(); track model.id) {
+        <article class="cp-card enter">
+          <div class="cp-card-top">
+            <span class="cp-provider">{{ model.provider }}</span>
+            <span class="cp-mode" [class.is-dedicated]="model.deploymentMode === 'Dedicated Foundry'">
+              {{ model.deploymentMode === 'Dedicated Foundry' ? 'Private Cloud' : model.deploymentMode }}
+            </span>
+          </div>
+
+          <h3>{{ model.name }}</h3>
+          <p class="cp-summary">{{ model.bestFor }}</p>
+
+          <div class="cp-metrics">
+            <div><small>Speed</small><b>{{ speedLabel(model.ttftMs) }}</b></div>
+            <div><small>Doc Size</small><b>{{ model.contextWindow }}</b></div>
+            <div><small>Cost Tier</small><b>{{ model.costTier }}</b></div>
+            <div><small>AI Savings</small><b class="is-accent">-{{ model.tokenSavingsPct }}%</b></div>
+          </div>
+
+          <div class="cp-caps">
+            @for (cap of model.capabilities.slice(0, 4); track cap) {
+              <span>{{ cap }}</span>
+            }
+          </div>
+
+          <div class="cp-card-foot">
+            <span class="cp-saving">Saves <b>-{{ model.tokenSavingsPct }}%</b> with DataCoffee</span>
+            <a class="text-link" routerLink="/models" [queryParams]="{ model: model.id }">
+              Technical specs <span aria-hidden="true">→</span>
+            </a>
+          </div>
+        </article>
+      }
+    </div>
+  </div>
+</section>

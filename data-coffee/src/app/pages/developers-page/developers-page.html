@@ -1,0 +1,76 @@
+<section class="dev-hero">
+  <div class="wrap">
+    <p class="eyebrow">Developers & API</p>
+    <h1>One gateway API for streaming, semantic caching, RAG, and MCP tools.</h1>
+    <p class="dev-intro">
+      Integrate every frontier provider and private Azure AI Foundry deployment behind a single FastAPI gateway with W3C trace correlation, BYOK overrides, sliding-window rate limits, and OAuth 2.1 MCP tool calling.
+    </p>
+    <div class="dev-badges">
+      <span>SSE Streaming</span>
+      <span>X-AI-Provider Attribution</span>
+      <span>BYOK & Key Vault</span>
+      <span>OAuth 2.1 + PKCE MCP</span>
+      <span>W3C traceparent</span>
+    </div>
+  </div>
+</section>
+
+<section class="dev-guides">
+  <div class="wrap">
+    @for (guide of guides; track guide.id) {
+      <article class="guide-block enter">
+        <div class="guide-copy">
+          <p class="eyebrow">{{ guide.eyebrow }}</p>
+          <h2>{{ guide.title }}</h2>
+          <p>{{ guide.description }}</p>
+          <ul>
+            @for (hl of guide.highlights; track hl) {
+              <li>{{ hl }}</li>
+            }
+          </ul>
+        </div>
+        <div class="guide-code">
+          <app-code-tabs [tabs]="guide.tabs" [title]="guide.endpoint" />
+        </div>
+      </article>
+    }
+  </div>
+</section>
+
+<section class="dev-endpoints">
+  <div class="wrap">
+    <app-section-header
+      eyebrow="Gateway Reference"
+      heading="Core REST & streaming endpoints."
+      intro="Every route enforces API key or Entra session auth, emits OpenTelemetry spans, and writes to the workspace efficiency ledger."
+    />
+
+    <div class="ep-table-wrap enter">
+      <table class="ep-table">
+        <thead>
+          <tr>
+            <th scope="col">Method</th>
+            <th scope="col">Endpoint</th>
+            <th scope="col">Capability</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (ep of endpoints; track ep.path) {
+            <tr>
+              <td><span class="ep-method" [class.is-get]="ep.method === 'GET'">{{ ep.method }}</span></td>
+              <td><code>{{ ep.path }}</code></td>
+              <td>{{ ep.desc }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <div class="dev-cta-row">
+      <a class="button" routerLink="/demo" href="/demo">Request sandbox API access <span aria-hidden="true">↗</span></a>
+      <a class="text-link" routerLink="/models" href="/models">Browse model IDs & latency <span aria-hidden="true">→</span></a>
+    </div>
+  </div>
+</section>
+
+<app-closing-cta />
