@@ -27,6 +27,42 @@
   margin-top: 26px;
 }
 
+.plat-view {
+  padding: 16px 0;
+  border-bottom: 1px solid var(--line);
+  background: var(--white);
+}
+
+.plat-view-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.plat-view-row p {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.plat-view-row button {
+  padding: 10px 18px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--white);
+  color: var(--primary);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.plat-view-row button:hover {
+  border-color: var(--primary);
+  background: var(--soft);
+}
+
 .pillars-section {
   padding: 68px 0;
   background: var(--paper);

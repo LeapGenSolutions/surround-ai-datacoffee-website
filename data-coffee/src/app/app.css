@@ -173,7 +173,7 @@ h1 em { color: var(--green); font-style: normal; }
 .chart-bars i:nth-child(3n) { background: var(--lime); }
 .chart-labels { position: absolute; right: 13px; bottom: 5px; left: 13px; display: flex; justify-content: space-between; color: #9eb8a9; font-size: 7px; }
 .dashboard-disclaimer { max-width: 620px; margin: 12px 0 0; color: #a9c1b2; font-size: 9px; }
-.faq-section { padding: 82px 0 90px; background: #f1f5ee; }
+.faq-section { padding: 82px 0 90px; background: var(--paper); }
 .faq-layout { display: grid; grid-template-columns: .75fr 1.25fr; align-items: start; gap: 72px; }
 .faq-heading { max-width: 400px; }
 .faq-heading .text-link { margin-top: 22px; }
@@ -184,13 +184,13 @@ h1 em { color: var(--green); font-style: normal; }
 .faq-item summary::after { position: absolute; top: 16px; right: 2px; color: var(--green); content: '+'; font-family: var(--font-body); font-size: 20px; font-weight: 400; }
 .faq-item[open] summary::after { content: '−'; }
 .faq-item p { max-width: 640px; margin: -3px 36px 18px 0; color: var(--muted); font-size: 13px; }
-.demo { padding: 78px 0 84px; background: #eaf0e8; }
+.demo { padding: 78px 0 84px; background: var(--soft); }
 .demo-grid { display: grid; grid-template-columns: .8fr 1.2fr; align-items: start; gap: 70px; }
 .demo-copy h1 { max-width: 440px; margin: 0; font-family: var(--font-display); font-size: 45px; font-weight: 600; line-height: 1.04; }
-.demo-copy > p:not(.eyebrow) { max-width: 380px; margin: 15px 0 24px; color: var(--muted); font-size: 14px; }
-.demo-points { display: grid; gap: 11px; color: #45554b; font-size: 12px; }
+.demo-copy > p:not(.eyebrow) { max-width: 400px; margin: 15px 0 24px; color: var(--muted); font-size: 16px; }
+.demo-points { display: grid; gap: 11px; color: var(--ink); font-size: 14px; }
 .demo-points span { display: flex; align-items: center; gap: 10px; }
-.check { width: 19px; height: 19px; display: grid; place-items: center; border-radius: 50%; background: var(--lime); color: var(--green-dark); font-size: 11px; font-weight: 700; }
+.check { width: 19px; height: 19px; display: grid; place-items: center; border-radius: 50%; background: var(--lime); color: var(--white); font-size: 11px; font-weight: 700; }
 .demo-form { padding: 25px; border: 1px solid #d8e1d7; border-radius: 5px; background: var(--white); }
 .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px 13px; }
 .field { display: grid; gap: 6px; }

@@ -3,72 +3,51 @@ import { RouterLink } from '@angular/router';
 
 type NodeId = 'teams' | 'files' | 'm1' | 'm2' | 'm3' | 'cloud';
 
-interface Scene {
-  step: 'ask' | 'mask' | 'down' | 'backup' | 'reuse';
+interface HubFeature {
+  id: 'reuse' | 'privacy' | 'backup';
+  name: string;
+  benefit: string;
   caption: string;
-  prompt: string;
-  masked: boolean;
+  icon: string;
   flows: NodeId[];
   down: NodeId[];
-  feature?: string;
-  result?: 'spend' | 'private' | 'backup';
+  result: [string, string];
 }
 
-interface Wire {
-  id: NodeId;
-  d: string;
-}
-
-const SCENES: Scene[] = [
+const HUB_FEATURES: HubFeature[] = [
   {
-    step: 'ask',
-    caption: 'Your team asks, with company files behind the question.',
-    prompt: 'Write a renewal email to Maya Shah',
-    masked: false,
-    flows: ['teams', 'files'],
-    down: [],
-  },
-  {
-    step: 'mask',
-    caption: 'Private details are hidden before anything leaves.',
-    prompt: 'Write a renewal email to',
-    masked: true,
-    flows: [],
-    down: [],
-    feature: 'Privacy Shield',
-    result: 'private',
-  },
-  {
-    step: 'down',
-    caption: 'Model 1 is down. Your team never notices.',
-    prompt: 'Write a renewal email to',
-    masked: true,
-    flows: [],
-    down: ['m1'],
-  },
-  {
-    step: 'backup',
-    caption: 'A backup model answers instead.',
-    prompt: 'Write a renewal email to',
-    masked: true,
-    flows: ['m2'],
-    down: ['m1'],
-    feature: 'Auto-Backup',
-    result: 'backup',
-  },
-  {
-    step: 'reuse',
-    caption: 'Asked again? The answer is reused, not paid for twice.',
-    prompt: 'Same question, asked again',
-    masked: false,
+    id: 'reuse',
+    name: 'Smart Reuse',
+    benefit: 'Pay once per answer',
+    caption: 'Asked before? Get the saved answer.',
+    icon: 'M20 11a8 8 0 0 0-14.3-4L4 9M4 4v5h5M4 13a8 8 0 0 0 14.3 4L20 15M20 20v-5h-5',
     flows: ['teams'],
     down: [],
-    feature: 'Smart Reuse',
-    result: 'spend',
+    result: ['Lower', 'Spend'],
+  },
+  {
+    id: 'privacy',
+    name: 'Privacy Shield',
+    benefit: 'Private details hidden',
+    caption: 'Names are hidden before they leave.',
+    icon: 'M12 3l7 3v5c0 4.6-3 8.2-7 10-4-1.8-7-5.4-7-10V6zM9 12l2.2 2.2L15.2 10',
+    flows: ['teams', 'files', 'm1'],
+    down: [],
+    result: ['Private', '& Cited'],
+  },
+  {
+    id: 'backup',
+    name: 'Auto-Backup',
+    benefit: 'Another model steps in',
+    caption: 'Model 1 is down, so Model 2 answers.',
+    icon: 'M13 3L5 13.5h6L10 21l9-11h-6.5z',
+    flows: ['teams', 'files', 'm2'],
+    down: ['m1'],
+    result: ['Backup', 'Models'],
   },
 ];
 
-const STEP_MS = 3200;
+const FEATURE_MS = 3600;
 
 @Component({
   imports: [RouterLink],
@@ -77,8 +56,7 @@ const STEP_MS = 3200;
   templateUrl: './hero-section.html',
 })
 export class HeroSection {
-  protected readonly scenes = SCENES;
-  protected readonly features = ['Smart Reuse', 'Privacy Shield', 'Auto-Backup'];
+  protected readonly features = HUB_FEATURES;
   protected readonly models: { id: NodeId; name: string }[] = [
     { id: 'm1', name: 'Model 1' },
     { id: 'm2', name: 'Model 2' },
@@ -86,50 +64,49 @@ export class HeroSection {
     { id: 'cloud', name: 'Private Cloud' },
   ];
 
-  protected readonly wideWires: Wire[] = [
-    { id: 'teams', d: 'M139 82 C205 82 205 156 286 156' },
-    { id: 'files', d: 'M139 236 C205 236 205 156 286 156' },
-    { id: 'm1', d: 'M286 156 C390 156 360 30 433 30' },
-    { id: 'm2', d: 'M286 156 C410 156 410 112 473 112' },
-    { id: 'm3', d: 'M286 156 C410 156 410 200 473 200' },
-    { id: 'cloud', d: 'M286 156 C390 156 360 282 433 282' },
+  protected readonly wideWires: { id: NodeId; d: string }[] = [
+    { id: 'teams', d: 'M150 92 C176 92 172 145 198 145' },
+    { id: 'files', d: 'M150 198 C176 198 172 145 198 145' },
+    { id: 'm1', d: 'M402 145 C440 145 424 31 462 31' },
+    { id: 'm2', d: 'M402 145 C440 145 424 107 462 107' },
+    { id: 'm3', d: 'M402 145 C440 145 424 183 462 183' },
+    { id: 'cloud', d: 'M402 145 C440 145 424 259 462 259' },
   ];
-  protected readonly narrowWires: Wire[] = [
-    { id: 'teams', d: 'M84 60 C84 110 170 100 170 186' },
-    { id: 'files', d: 'M256 60 C256 110 170 100 170 186' },
-    { id: 'm1', d: 'M170 186 C170 320 41 270 41 362' },
-    { id: 'm2', d: 'M170 186 C170 320 127 300 127 362' },
-    { id: 'm3', d: 'M170 186 C170 320 213 300 213 362' },
-    { id: 'cloud', d: 'M170 186 C170 320 299 270 299 362' },
+  protected readonly narrowWires: { id: NodeId; d: string }[] = [
+    { id: 'teams', d: 'M81 59 C81 74 170 68 170 84' },
+    { id: 'files', d: 'M259 59 C259 74 170 68 170 84' },
+    { id: 'm1', d: 'M170 306 C170 324 41 314 41 333' },
+    { id: 'm2', d: 'M170 306 C170 322 127 316 127 333' },
+    { id: 'm3', d: 'M170 306 C170 322 213 316 213 333' },
+    { id: 'cloud', d: 'M170 306 C170 324 299 314 299 333' },
   ];
 
   protected readonly current = signal(0);
-  protected readonly paused = signal(false);
-  protected readonly scene = computed(() => this.scenes[this.current()]);
+  protected readonly active = computed(() => this.features[this.current()]);
+  /** Choosing a feature stops the automatic loop. */
+  private readonly pinned = signal(false);
 
   constructor() {
     const destroyRef = inject(DestroyRef);
     afterNextRender(() => {
-      if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
-        this.paused.set(true);
-      }
+      if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
       const timer = setInterval(() => {
-        if (!this.paused()) this.current.update((i) => (i + 1) % this.scenes.length);
-      }, STEP_MS);
+        if (!this.pinned()) this.current.update((i) => (i + 1) % this.features.length);
+      }, FEATURE_MS);
       destroyRef.onDestroy(() => clearInterval(timer));
     });
   }
 
   protected show(index: number): void {
-    this.paused.set(true);
+    this.pinned.set(true);
     this.current.set(index);
   }
 
   protected isFlowing(id: NodeId): boolean {
-    return this.scene().flows.includes(id);
+    return this.active().flows.includes(id);
   }
 
   protected isDown(id: NodeId): boolean {
-    return this.scene().down.includes(id);
+    return this.active().down.includes(id);
   }
 }

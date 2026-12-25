@@ -3,13 +3,8 @@
     <div class="gw-head-row">
       <app-section-header
         [eyebrow]="isBusiness() ? '' : 'Request Pipeline'"
-        [heading]="isBusiness() ? 'See how every question stays fast, safe, and online.' : 'How the gateway optimizes, shields, and recovers every turn.'"
+        [heading]="isBusiness() ? 'What happens when your team asks a question.' : 'How the gateway optimizes, shields, and recovers every turn.'"
       />
-      @if (isBusiness()) {
-        <a class="text-link gw-more" routerLink="/platform" href="/platform">
-          See technical details <span aria-hidden="true">→</span>
-        </a>
-      }
     </div>
 
     <div class="gw-shell enter">

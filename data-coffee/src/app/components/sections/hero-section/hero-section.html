@@ -12,89 +12,67 @@
     </div>
 
     <div class="hero-flow-card enter enter-later">
-      <p class="hf-before">
+      <div class="hf-before">
         <span class="hf-tag is-warn">Without DataCoffee</span>
-        <b>Full Cost · Data Risk · Outages</b>
-      </p>
+        <p>Teams &amp; Files <i aria-hidden="true">→</i> Separate Models <i aria-hidden="true">→</i>&ngsp;<b>Full Cost · Data Risk · Outages</b></p>
+      </div>
 
       <div class="hf-after">
-        <span class="hf-tag is-good">With DataCoffee</span>
-        <p class="visually-hidden">
-          Your teams and files connect to DataCoffee, which reuses answers, hides private details, and switches to a backup model when one is down. It connects to several models and to your private cloud.
-        </p>
+        <div class="hf-after-head">
+          <span class="hf-tag is-good">With DataCoffee</span>
+          <p>{{ active().caption }}</p>
+        </div>
 
-        <div class="hf-frame" aria-hidden="true">
-          <div class="hf-stage" [class.is-paused]="paused()">
-            <svg class="hf-wires is-wide" viewBox="0 0 600 345">
+        <div class="hf-frame">
+          <div class="hf-stage" [class]="'shows-' + active().id">
+            <svg class="hf-wires is-wide" viewBox="0 0 600 290" aria-hidden="true">
               @for (wire of wideWires; track wire.id) {
                 <path class="hf-wire" [class.is-down]="isDown(wire.id)" [attr.d]="wire.d" />
                 <path class="hf-pulse" pathLength="100" [class.is-on]="isFlowing(wire.id)" [attr.d]="wire.d" />
               }
             </svg>
-            <svg class="hf-wires is-narrow" viewBox="0 0 340 410">
+            <svg class="hf-wires is-narrow" viewBox="0 0 340 400" aria-hidden="true">
               @for (wire of narrowWires; track wire.id) {
                 <path class="hf-wire" [class.is-down]="isDown(wire.id)" [attr.d]="wire.d" />
                 <path class="hf-pulse" pathLength="100" [class.is-on]="isFlowing(wire.id)" [attr.d]="wire.d" />
               }
             </svg>
 
-            <div class="hf-node is-teams" [class.is-on]="isFlowing('teams')">
-              <svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2" /><path d="M3 19c0-3.4 2.6-5.6 6-5.6s6 2.2 6 5.6" /><circle cx="17" cy="9" r="2.4" /><path d="M17.4 14c2.3.2 3.9 1.9 3.9 4.4" /></svg>
-              Your Teams
+            <div class="hf-node is-teams">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2" /><path d="M3 19c0-3.4 2.6-5.6 6-5.6s6 2.2 6 5.6" /><circle cx="17" cy="9" r="2.4" /><path d="M17.4 14c2.3.2 3.9 1.9 3.9 4.4" /></svg>
+              <span><strong>Your Teams</strong><small>One workspace</small></span>
             </div>
-            <div class="hf-node is-files" [class.is-on]="isFlowing('files')">
-              <svg viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z" /><path d="M14 3v4h4M9 12h6M9 16h6" /></svg>
-              Your Files
+            <div class="hf-node is-files">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6z" /><path d="M14 3v4h4M9 12h6M9 16h6" /></svg>
+              <span><strong>Your Files</strong><small>Docs &amp; apps</small></span>
             </div>
 
             <div class="hf-hub">
-              <img src="brand/leapgen-logo.png" alt="" />
-              <strong>DataCoffee</strong>
-              @for (feature of features; track feature) {
-                <span [class.is-on]="scene().feature === feature">{{ feature }}</span>
+              <p><img src="brand/leapgen-logo.png" alt="" /> DataCoffee</p>
+              @for (feature of features; track feature.id; let i = $index) {
+                <button type="button" [class.is-on]="current() === i" [attr.aria-pressed]="current() === i" (click)="show(i)">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path [attr.d]="feature.icon" /></svg>
+                  <span><strong>{{ feature.name }}</strong><small>{{ feature.benefit }}</small></span>
+                </button>
               }
             </div>
 
             @for (model of models; track model.id) {
-              <div
-                class="hf-model"
-                [class]="'is-' + model.id"
-                [class.is-down]="isDown(model.id)"
-                [class.is-on]="isFlowing(model.id) && !isDown(model.id)"
-              >
-                {{ model.name }}
-                @if (isDown(model.id)) {
-                  <small>Down</small>
-                } @else if (scene().step === 'backup' && isFlowing(model.id)) {
-                  <small>Answering</small>
-                }
+              <div class="hf-model" [class]="'is-' + model.id" [class.is-down]="isDown(model.id)" [class.is-answering]="isFlowing(model.id)">
+                <i aria-hidden="true"></i>
+                <span>
+                  <strong>{{ model.name }}</strong>
+                  <small>{{ isDown(model.id) ? 'Down' : isFlowing(model.id) ? 'Answering' : 'Ready' }}</small>
+                </span>
               </div>
             }
-
-            <div class="hf-prompt" [class.is-masked]="scene().masked">
-              {{ scene().prompt }}@if (scene().masked) { <b>name hidden</b> }
-            </div>
-          </div>
-        </div>
-
-        <div class="hf-caption">
-          <p>{{ scene().caption }}</p>
-          <div class="hf-controls">
-            @for (item of scenes; track item.step; let i = $index) {
-              <button type="button" class="hf-dot" [class.is-on]="current() === i" [attr.aria-label]="'Step ' + (i + 1) + ': ' + item.caption" [attr.aria-current]="current() === i ? 'step' : null" (click)="show(i)"></button>
-            }
-            <button type="button" class="hf-toggle" [attr.aria-label]="paused() ? 'Play the diagram' : 'Pause the diagram'" (click)="paused.set(!paused())">
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                @if (paused()) { <path d="M8 5l11 7-11 7z" /> } @else { <path d="M7 5h4v14H7zM13 5h4v14h-4z" /> }
-              </svg>
-            </button>
           </div>
         </div>
 
         <div class="hf-result">
-          <span [class.is-on]="scene().result === 'spend'"><b>Lower</b> Spend</span>
-          <span [class.is-on]="scene().result === 'private'"><b>Private</b> &amp; Cited</span>
-          <span [class.is-on]="scene().result === 'backup'"><b>Backup</b> Models</span>
+          @for (feature of features; track feature.id; let i = $index) {
+            <span [class.is-on]="current() === i"><b>{{ feature.result[0] }}</b> {{ feature.result[1] }}</span>
+          }
         </div>
       </div>
     </div>
