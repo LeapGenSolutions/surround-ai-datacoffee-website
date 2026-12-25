@@ -125,9 +125,9 @@ export const MODEL_CATALOG_ITEMS: CatalogModelItem[] = [
     arenaElo: 1344,
     tokenSavingsPct: 74,
     costTier: '$',
-    summary: 'Sub-120ms first-token latency tuned for real-time voice, live classification, and high-volume automation.',
+    summary: 'Low-latency model tuned for real-time voice, live classification, and high-volume automation.',
     bestFor: 'Real-time voice assistants, high-concurrency classification, rapid summarization',
-    capabilities: ['Sub-120ms TTFT', 'Streaming', 'Vision', 'Semantic Cache', 'Auto-Fallback'],
+    capabilities: ['Low latency', 'Streaming', 'Vision', 'Semantic Cache', 'Auto-Fallback'],
     featured: true,
   },
   {

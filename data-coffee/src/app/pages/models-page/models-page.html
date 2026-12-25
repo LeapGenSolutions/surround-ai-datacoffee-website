@@ -1,9 +1,9 @@
 <section class="models-hero">
   <div class="wrap">
-    <p class="eyebrow">Model Registry & Benchmarks</p>
-    <h1>Every frontier model and private Foundry deployment, benchmarked in one place.</h1>
+    <p class="eyebrow">Model catalog</p>
+    <h1>Every model your team can use, in one place.</h1>
     <p class="models-intro">
-      Compare context windows, time-to-first-token latency, throughput, Model Arena ELO scores, and DataCoffee token savings across hosted providers and dedicated Azure endpoints.
+      Browse models from OpenAI, Anthropic, Google, xAI, and private Azure deployments, and see what each one is best for.
     </p>
   </div>
 </section>
@@ -19,12 +19,6 @@
         [value]="query()"
         (input)="onSearch($event)"
       />
-      <select class="models-sort" aria-label="Sort models" [value]="sortBy()" (change)="onSort($event)">
-        <option value="elo">Sort: Arena ELO (Highest)</option>
-        <option value="latency">Sort: Lowest TTFT Latency</option>
-        <option value="throughput">Sort: Highest Throughput (tok/s)</option>
-        <option value="savings">Sort: Highest Token Savings</option>
-      </select>
     </div>
 
     <div class="models-chips" role="group" aria-label="Model categories">
@@ -62,12 +56,6 @@
             <p class="mr-summary">{{ item.summary }}</p>
             <div class="mr-stats">
               <span><b>{{ item.contextWindow }}</b> context</span>
-              <span><b>{{ item.ttftMs }}ms</b> TTFT</span>
-              <span><b>{{ item.throughputTps }}</b> tok/s</span>
-              @if (item.arenaElo) {
-                <span class="is-elo"><b>{{ item.arenaElo }}</b> ELO</span>
-              }
-              <span class="is-save"><b>-{{ item.tokenSavingsPct }}%</b> tokens</span>
             </div>
           </button>
         } @empty {
@@ -87,9 +75,7 @@
 
           <div class="mi-kpis">
             <div><small>Context Window</small><b>{{ m.contextWindow }}</b></div>
-            <div><small>Median TTFT</small><b>{{ m.ttftMs }} ms</b></div>
-            <div><small>Throughput</small><b>{{ m.throughputTps }} tok/s</b></div>
-            <div><small>Avg Token Trim</small><b class="is-green">-{{ m.tokenSavingsPct }}%</b></div>
+            <div><small>Access</small><b>{{ m.deploymentMode }}</b></div>
           </div>
 
           <div class="mi-block">
@@ -106,14 +92,8 @@
             </div>
           </div>
 
-          <div class="mi-block">
-            <h3>Invoke via DataCoffee Gateway</h3>
-            <app-code-tabs [tabs]="activeModelTabs()" title="POST /api/v1/llm/stream" />
-          </div>
-
           <div class="mi-actions">
-            <a class="button" routerLink="/demo" href="/demo">Benchmark in Model Arena <span aria-hidden="true">↗</span></a>
-            <a class="text-link" routerLink="/developers" href="/developers">API reference <span aria-hidden="true">→</span></a>
+            <a class="button" routerLink="/demo" href="/demo">Compare in a live demo <span aria-hidden="true">↗</span></a>
           </div>
         </aside>
       }

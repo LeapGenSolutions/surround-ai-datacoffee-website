@@ -3,10 +3,10 @@
     <div class="bento-top">
       <app-section-header
         [eyebrow]="isBusiness() ? '' : 'Built for Production'"
-        [heading]="isBusiness() ? 'Lower bills, private data, zero outages, and clear oversight.' : 'Everything an AI gateway, inference stack, and control plane needs.'"
+        [heading]="isBusiness() ? 'Lower bills, private data, and answers you can check.' : 'Everything an AI gateway, inference stack, and control plane needs.'"
       />
-      <a class="text-link bento-link" routerLink="/developers" href="/developers">
-        {{ isBusiness() ? 'Explore technical specs & APIs' : 'Read API & SDK guides' }} <span aria-hidden="true">→</span>
+      <a class="text-link bento-link" routerLink="/platform" href="/platform">
+        {{ isBusiness() ? 'Explore the platform' : 'Platform overview' }} <span aria-hidden="true">→</span>
       </a>
     </div>
 

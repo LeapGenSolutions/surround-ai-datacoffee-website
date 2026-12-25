@@ -25,13 +25,10 @@
 
 .models-toolbar {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 260px;
-  gap: 12px;
   margin-bottom: 14px;
 }
 
-.models-search,
-.models-sort {
+.models-search {
   height: 46px;
   padding: 0 14px;
   border: 1px solid var(--line);
@@ -154,14 +151,6 @@
   color: var(--ink);
 }
 
-.mr-stats .is-elo b {
-  color: var(--primary);
-}
-
-.mr-stats .is-save b {
-  color: #1a6642;
-}
-
 .model-inspector {
   position: sticky;
   top: 96px;
@@ -219,10 +208,6 @@
   font-size: 18px;
 }
 
-.mi-kpis b.is-green {
-  color: #1a6642;
-}
-
 .mi-block {
   margin-top: 18px;
 }
@@ -272,8 +257,7 @@
 }
 
 @media (max-width: 980px) {
-  .models-layout,
-  .models-toolbar {
+  .models-layout {
     grid-template-columns: minmax(0, 1fr);
   }
   .model-inspector {

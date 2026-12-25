@@ -322,77 +322,41 @@ export const PLATFORM_BRIDGE_LAYERS: BridgeLayer[] = [
 export const BUSINESS_BENTO: BentoFeature[] = [
   {
     id: 'routing-fallback',
-    tag: 'Always-On Reliability',
-    title: 'Never lose work when an AI vendor slows down or goes offline',
+    tag: 'Reliability',
+    title: 'Keep working when an AI vendor is slow or offline',
     description:
-      'Use OpenAI, Claude, Gemini, xAI, and your private cloud from one place. If one provider hits traffic limits or has an outage, DataCoffee smoothly switches to another approved AI — and clearly tells you which one answered.',
-    metric: '99.99% always-on uptime',
+      'If a provider is busy or down, DataCoffee switches to another approved model and tells you which one answered.',
+    metric: 'Automatic backup',
     span: 'wide',
-    highlights: ['Zero broken workflows', 'Clear model labels', 'No vendor lock-in'],
+    highlights: ['Approved models only', 'Clear model labels'],
   },
   {
     id: 'semantic-cache',
-    tag: 'Automatic Cost Savings',
+    tag: 'Lower Cost',
     title: 'Don’t pay twice for the same question',
     description:
-      'When teammates ask similar questions, DataCoffee recognizes the match within your team’s private space and answers instantly at $0 extra AI cost.',
-    metric: 'Up to 68% fewer AI charges',
-    highlights: ['Private to each team', 'Updates when files change', 'Live savings tracker'],
-  },
-  {
-    id: 'deployments-autoscale',
-    tag: 'Private Company Cloud',
-    title: 'Run securely inside your own Azure cloud at any scale',
-    description:
-      'Keep your most sensitive files and AI models inside your own private Azure environment — scaling automatically as your company grows.',
-    metric: '100% Azure cloud ready',
-    highlights: ['Private company models', 'Scales with team demand', 'Zero duplicate setup'],
-  },
-  {
-    id: 'observability',
-    tag: 'Executive Clarity',
-    title: 'See exact AI spend, savings, and adoption across every department',
-    description:
-      'Stop guessing where your AI budget goes. One clear dashboard shows which teams use AI most, which models deliver the best value, and how much DataCoffee saved you this month.',
-    metric: '100% spend transparency',
-    span: 'wide',
-    highlights: ['Cost by team & model', 'Real-time savings ledger', 'Full activity audit trail'],
+      'Similar questions are answered from your team’s private cache instead of calling a model again.',
+    metric: 'Answer reuse',
+    highlights: ['Private to each team', 'Updates when files change'],
   },
   {
     id: 'guardrails-redaction',
-    tag: 'Built-In Privacy Shield',
-    title: 'Hide customer names, emails, and secrets automatically',
+    tag: 'Privacy',
+    title: 'Hide names, emails, and secrets automatically',
     description:
-      'Before any question reaches an external AI model, DataCoffee automatically strips personal details and sensitive keys so nothing leaks by mistake.',
-    metric: 'Automatic on every chat',
-    highlights: ['No manual redaction needed', 'Document access rules', 'Compliance-ready logs'],
-  },
-  {
-    id: 'mcp-agent-ops',
-    tag: 'Connected Tools & Workflows',
-    title: 'Connect Gmail, SharePoint, Jira, and company workflows safely',
-    description:
-      'Give teams secure access to the tools they already work in — with employee-level permissions, scheduled tasks, and human approvals.',
-    metric: 'Works with your apps',
-    highlights: ['Per-employee permissions', 'Automated follow-ups', 'Human approval steps'],
-  },
-  {
-    id: 'rate-limits-byok',
-    tag: 'Flexible Billing & Control',
-    title: 'Bring your own AI accounts or use one pooled company budget',
-    description:
-      'Use your existing vendor keys safely stored in Azure Key Vault, or put the whole company on one shared budget with automatic spending caps.',
-    metric: 'No surprise AI bills',
-    highlights: ['Use existing vendor keys', 'Department spend caps', 'Replace 5 subscriptions'],
+      'Personal details and keys are removed before a question reaches an outside model.',
+    metric: 'On every chat',
+    highlights: ['No manual redaction', 'Document access rules'],
   },
   {
     id: 'rag-ocr',
-    tag: 'Instant File Intelligence',
-    title: 'Ask questions across PDFs, slides, spreadsheets, and paper scans',
+    tag: 'Your Files',
+    title: 'Ask questions across PDFs, slides, spreadsheets, and scans',
     description:
-      'Upload documents or scans and get sharp, trustworthy answers that link directly back to the source files — without reading hundreds of pages.',
-    metric: 'Up to 64% less noise',
-    highlights: ['Reads scanned images', 'Clickable source links', 'Never guesses unreadable files'],
+      'Get answers that link back to the source file, so anyone can check where they came from.',
+    metric: 'Answers with sources',
+    span: 'wide',
+    highlights: ['Reads scanned images', 'Clickable source links'],
   },
 ];
 

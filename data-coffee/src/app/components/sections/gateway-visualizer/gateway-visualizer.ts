@@ -28,7 +28,7 @@ const SIMPLE_SCENARIOS: SimpleScenario[] = [
     techTab: 'Semantic Cache Hit',
     headline: 'Already answered for your team — returned instantly at $0 extra cost.',
     takeaway: 'DataCoffee recognizes repeat questions inside your private workspace and answers immediately without calling a model again.',
-    chips: ['0.04s response', '$0 extra AI cost', 'Private to your team'],
+    chips: ['No model call', '$0 extra AI cost', 'Private to your team'],
     steps: [
       { num: '01', label: 'Employee Asks', sub: 'Everyday question', state: 'normal' },
       { num: '02', label: 'Team Memory', sub: 'Match found ✓', state: 'good' },
@@ -48,7 +48,7 @@ const SIMPLE_SCENARIOS: SimpleScenario[] = [
     techTab: 'Adaptive RAG & Redaction',
     headline: 'Reads only the exact matching pages — and hides private details first.',
     takeaway: 'Instead of paying to send a 100-page PDF, DataCoffee extracts only the key passages, strips sensitive names and keys, and cites every source.',
-    chips: ['64% lower cost', 'Private data masked', 'Clickable source proof'],
+    chips: ['Fewer tokens sent', 'Private data masked', 'Clickable source proof'],
     steps: [
       { num: '01', label: '100-Page File', sub: 'PDF, Word, or scan', state: 'normal' },
       { num: '02', label: 'Smart Focus', sub: 'Picks 2 key pages', state: 'good' },
@@ -67,8 +67,8 @@ const SIMPLE_SCENARIOS: SimpleScenario[] = [
     tab: 'Model Busy / Down',
     techTab: '429 / 5xx Auto-Fallback',
     headline: 'Primary model slows down — DataCoffee switches seamlessly to a backup.',
-    takeaway: 'Your team never sees an error screen or loses work. DataCoffee detects the slowdown automatically, routes to an approved backup, and labels which model answered.',
-    chips: ['Switched in <80ms', 'Zero failed turns', '99.99% uptime'],
+    takeaway: 'DataCoffee detects the slowdown automatically, routes to an approved backup, and labels which model answered.',
+    chips: ['Automatic switch', 'Approved backups only', 'Model always labelled'],
     steps: [
       { num: '01', label: 'Employee Asks', sub: 'Peak traffic hour', state: 'normal' },
       { num: '02', label: 'Primary Model', sub: 'Busy / slow ✕', state: 'warn' },

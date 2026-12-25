@@ -1092,7 +1092,6 @@ app-platform-bridge,
 app-use-cases,
 app-comparison-table,
 app-workspace-model,
-app-why-datacoffee,
 app-how-it-works,
 app-agents-workflows,
 app-model-value,
@@ -1414,4 +1413,9 @@ app-site-footer {
   .hero-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
   .hero-facts b { font-size: 20px; }
   .hero-facts span { font-size: 11px; line-height: 1.35; }
+}
+
+/* Phone menu: the Platform submenu opens inside the menu instead of floating over the other links */
+@media (max-width: 720px) {
+  .site-header .menu-panel { position: static; width: 100%; margin-top: 8px; box-shadow: none; }
 }
