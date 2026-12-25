@@ -30,15 +30,14 @@ describe('App', () => {
 
     expect(compiled.querySelector('app-announcement-bar')).toBeNull();
     expect(compiled.querySelector('app-hero-section')).toBeTruthy();
-    expect(compiled.querySelector('app-stats-band')).toBeTruthy();
     expect(compiled.querySelector('app-department-views')).toBeTruthy();
-    expect(compiled.querySelector('app-gateway-visualizer')).toBeTruthy();
-    expect(compiled.querySelector('app-platform-bridge')).toBeTruthy();
     expect(compiled.querySelector('app-production-bento')).toBeTruthy();
     expect(compiled.querySelector('app-workspace-model')).toBeTruthy();
     expect(compiled.querySelector('app-how-it-works')).toBeTruthy();
-    expect(compiled.querySelector('app-comparison-table')).toBeTruthy();
-    expect(compiled.querySelector('app-why-datacoffee')).toBeNull();
+    expect(compiled.querySelector('app-usage-dashboard')).toBeTruthy();
+    expect(compiled.querySelector('app-stats-band')).toBeNull();
+    expect(compiled.querySelector('app-gateway-visualizer')).toBeNull();
+    expect(compiled.querySelector('app-comparison-table')).toBeNull();
     expect(compiled.querySelector('app-agents-workflows')).toBeNull();
     expect(compiled.querySelector('app-model-value')).toBeNull();
     expect(compiled.querySelector('app-product-faq')).toBeNull();
@@ -72,7 +71,7 @@ describe('App', () => {
     }
   });
 
-  it('shows the Why DataCoffee section on its own route', async () => {
+  it('redirects the old Why route to the homepage', async () => {
     const fixture = TestBed.createComponent(App);
     const router = TestBed.inject(Router);
     await router.navigateByUrl('/why');
@@ -80,7 +79,7 @@ describe('App', () => {
     await fixture.whenStable();
     const compiled = fixture.nativeElement as HTMLElement;
 
-    expect(compiled.querySelector('app-why-datacoffee')).toBeTruthy();
-    expect(compiled.querySelector('app-hero-section')).toBeNull();
+    expect(router.url).toBe('/');
+    expect(compiled.querySelector('app-hero-section')).toBeTruthy();
   });
 });

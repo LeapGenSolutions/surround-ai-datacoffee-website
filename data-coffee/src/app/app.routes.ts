@@ -14,7 +14,7 @@ export const routes: Routes = [
 	},
 	{
 		path: 'models',
-		title: 'Models & Benchmarks | DataCoffee',
+		title: 'Model catalog | DataCoffee',
 		loadComponent: () => import('./pages/models-page/models-page').then((page) => page.ModelsPage),
 	},
 	{
@@ -34,8 +34,8 @@ export const routes: Routes = [
 	},
 	{
 		path: 'why',
-		title: 'Why DataCoffee',
-		loadComponent: () => import('./pages/why-page/why-page').then((page) => page.WhyPage),
+		redirectTo: '',
+		pathMatch: 'full',
 	},
 	{
 		path: 'faq',

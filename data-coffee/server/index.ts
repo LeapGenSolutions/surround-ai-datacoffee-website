@@ -70,13 +70,13 @@ export function createApp({ demoStore, staticDirectory = browserOutput }: AppOpt
       '/models',
       '/developers',
       '/enterprise',
-      '/why',
       '/how-it-works-detail',
       '/faq',
       '/demo',
       '/signin',
       '/signup',
     ]);
+    app.get('/why', (_request: Request, response: Response) => response.redirect(301, '/'));
     app.get(/^(?!\/api\/).*/, (request: Request, response: Response) => {
       const path = request.path.replace(/\/+$/, '') || '/';
       response.status(appRoutes.has(path) ? 200 : 404).sendFile(resolve(staticDirectory, 'index.html'));

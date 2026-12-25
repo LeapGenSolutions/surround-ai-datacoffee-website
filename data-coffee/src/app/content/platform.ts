@@ -336,7 +336,7 @@ export interface ComparisonRow {
 export const COMPARISON_ROWS: ComparisonRow[] = [
   {
     capability: 'Reduced Token Consumption (Semantic Cache + Compaction + Adaptive RAG)',
-    datacoffee: 'Built-in (-62% avg tokens)',
+    datacoffee: 'Built-in, three layers',
     gatewayOnly: 'Pass-through only',
     inferenceOnly: 'Manual setup',
     chatAppOnly: 'None',
@@ -405,7 +405,7 @@ export const COMPARISON_ROWS: ComparisonRow[] = [
 export const PLATFORM_PILLARS = [
   {
     eyebrow: '01 · Intelligent Gateway',
-    title: 'Multi-model routing, pinning & zero-downtime fallback',
+    title: 'Multi-model routing, pinning & automatic fallback',
     summary:
       'Normalize OpenAI, Anthropic, Google, xAI, and private Azure AI Foundry models behind one contract. Enforce model-registry pinning so teams never experience silent quality drift, while failing over seamlessly on 429s or regional outages.',
     bullets: [
@@ -413,21 +413,21 @@ export const PLATFORM_PILLARS = [
       'Per-workspace allowlists so admins govern which models and deployment regions each team can invoke',
       'Supports both pooled platform billing and Bring Your Own Key (BYOK) per provider or custom Azure endpoint',
     ],
-    metricLabel: 'Failover switchover',
-    metricValue: '< 80 ms',
+    metricLabel: 'If a provider fails',
+    metricValue: 'Auto-switch',
   },
   {
     eyebrow: '02 · Token & Latency Optimization',
-    title: 'Three-layer optimization that cuts token spend by up to 62%',
+    title: 'Three-layer optimization that cuts token waste',
     summary:
-      'Raw LLM pipelines waste most of their budget re-sending long transcripts, duplicate queries, and irrelevant document chunks. DataCoffee optimizes every request before it leaves your boundary.',
+      'Raw LLM pipelines waste budget re-sending long transcripts, duplicate queries, and irrelevant document chunks. DataCoffee optimizes every request before it leaves your boundary.',
     bullets: [
-      'Permission-scoped semantic cache resolves repeat team queries in ~42ms with atomic workspace invalidation',
+      'Permission-scoped semantic cache resolves repeat team queries with atomic workspace invalidation',
       'Adaptive RAG + Azure AI Search semantic reranking dispatches only the highest-signal passages',
       'Conversation memory extraction + history compaction + provider prompt caching eliminate bloated context windows',
     ],
-    metricLabel: 'Average token reduction',
-    metricValue: 'Up to 62%',
+    metricLabel: 'Optimization layers',
+    metricValue: '3',
   },
   {
     eyebrow: '03 · Deployments & Autoscaling',

@@ -18,7 +18,8 @@
     },
     {
       "route": "/why",
-      "rewrite": "/index.html"
+      "redirect": "/",
+      "statusCode": 301
     },
     {
       "route": "/how-it-works-detail",
