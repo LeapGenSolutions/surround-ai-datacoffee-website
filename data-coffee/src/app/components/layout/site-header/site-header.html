@@ -5,20 +5,21 @@
 			<span>DataCoffee</span>
 		</a>
 		<nav class="nav-links" id="primary-navigation" [class.is-open]="menuOpen()" aria-label="Main navigation">
-			<details class="product-menu">
-				<summary>Workspace</summary>
+			<details class="product-menu" #productMenu>
+				<summary>Platform</summary>
 				<div class="menu-panel">
-					<a routerLink="/" fragment="workspace" href="/#workspace" (click)="closeMenu()"><b>Workspace overview</b><small>Your chats, files, Arena, and work together</small></a>
-					<a routerLink="/" fragment="multi-model" href="/#multi-model" (click)="closeMenu()"><b>Multi-model chat</b><small>Use models enabled for your workspace</small></a>
-					<a routerLink="/" fragment="workspace" href="/#workspace" (click)="closeMenu()"><b>Documents</b><small>Ask questions across your files</small></a>
-					<a routerLink="/" fragment="workspace" href="/#workspace" (click)="closeMenu()"><b>Model Arena</b><small>Compare responses side by side</small></a>
-					<a routerLink="/how-it-works-detail" fragment="agents" href="/how-it-works-detail#agents" (click)="closeMenu()"><b>Agents and workflows</b><small>A preview of what's next</small></a>
-					<a routerLink="/why" href="/why" (click)="closeMenu()"><b>Why DataCoffee</b><small>Why it fits your work</small></a>
-					<a routerLink="/" fragment="usage" href="/#usage" (click)="closeMenu()"><b>Usage overview</b><small>Track tokens, cost, and credits</small></a>
+					<a routerLink="/platform" href="/platform" (click)="closeMenu()"><b>Platform in detail</b><small>Routing, semantic caching, failover & traces</small></a>
+					<a routerLink="/" fragment="departments" href="/#departments" (click)="closeMenu()"><b>Teams & outcomes</b><small>Finance, Sales, Legal, Ops & IT</small></a>
+					<a routerLink="/" fragment="gateway" href="/#gateway" (click)="closeMenu()"><b>Question flow</b><small>Reuse, privacy shield & auto-backup</small></a>
+					<a routerLink="/" fragment="architecture-layers" href="/#architecture-layers" (click)="closeMenu()"><b>Platform pyramid</b><small>Workspace, Smart Core & private cloud</small></a>
+					<a routerLink="/how-it-works-detail" href="/how-it-works-detail" (click)="closeMenu()"><b>How it works</b><small>Step-by-step document & agent pipeline</small></a>
+					<a routerLink="/why" href="/why" (click)="closeMenu()"><b>Why DataCoffee</b><small>Everyday AI organized around your work</small></a>
+					<a routerLink="/faq" href="/faq" (click)="closeMenu()"><b>FAQ</b><small>Models, data flow & governance answers</small></a>
 				</div>
 			</details>
-			<a routerLink="/why" href="/why" (click)="closeMenu()">Why DataCoffee</a>
-			<a routerLink="/how-it-works-detail" href="/how-it-works-detail" (click)="closeMenu()">How it works</a>
+			<a routerLink="/models" href="/models" (click)="closeMenu()">Models</a>
+			<a routerLink="/developers" href="/developers" (click)="closeMenu()">Developers</a>
+			<a routerLink="/enterprise" href="/enterprise" (click)="closeMenu()">Enterprise</a>
 			<a href="https://www.leapgen.ai/" (click)="closeMenu()">Company</a>
 			<a class="nav-auth-link" [href]="signInUrl" (click)="closeMenu()">Sign In</a>
 			<a class="nav-auth-link nav-auth-signup" [href]="signUpUrl" (click)="closeMenu()">Sign Up</a>

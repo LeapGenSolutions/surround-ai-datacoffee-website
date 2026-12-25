@@ -1,0 +1,27 @@
+<div class="code-shell">
+  <div class="code-top">
+    <div class="code-tablist" role="tablist" [attr.aria-label]="title() || 'Code language'">
+      @for (tab of tabs(); track tab.id; let i = $index) {
+        <button
+          type="button"
+          role="tab"
+          class="code-tab"
+          [class.is-active]="activeIndex() === i"
+          [attr.aria-selected]="activeIndex() === i"
+          (click)="selectTab(i)"
+        >
+          {{ tab.label }}
+        </button>
+      }
+    </div>
+    @if (title()) {
+      <span class="code-endpoint">{{ title() }}</span>
+    }
+    <button type="button" class="code-copy" (click)="copyCode()">
+      {{ copied() ? 'Copied ✓' : 'Copy' }}
+    </button>
+  </div>
+  @if (currentTab(); as tab) {
+    <pre class="code-pre"><code [attr.data-lang]="tab.language">{{ tab.code }}</code></pre>
+  }
+</div>

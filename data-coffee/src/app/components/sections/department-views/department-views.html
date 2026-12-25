@@ -1,0 +1,93 @@
+<section class="dept-section" id="departments" #sectionRef>
+  <div class="dept-sticky">
+    <div class="wrap dept-inner">
+      <div class="dept-head-row">
+        <app-section-header heading="Built for every team in your company." />
+        <span class="scroll-hint" aria-hidden="true">Scroll to explore ↓</span>
+      </div>
+
+      <!-- Horizontal Enterprise Tab Strip Driven Live by Scroll -->
+      <div class="team-bar" role="tablist" aria-label="Departments">
+        @for (s of slides; track s.id; let i = $index) {
+          <button
+            type="button"
+            role="tab"
+            class="team-tab"
+            [class.is-active]="activeIndex() === i"
+            [class.is-passed]="activeIndex() > i"
+            [attr.aria-selected]="activeIndex() === i"
+            (click)="select(i)"
+          >
+            <span>{{ s.name }}</span>
+            <i class="tab-line" aria-hidden="true">
+              <b [style.transform]="'scaleX(' + tabFill(i) + ')'"></b>
+            </i>
+          </button>
+        }
+      </div>
+
+      <!-- Pinned Executive Story Stage -->
+      <div class="team-stage enter">
+        @for (s of [active()]; track s.id) {
+          <div class="team-slide">
+            <div class="team-hero">
+              <div class="team-stat">
+                <div class="stat-mask">
+                  <strong class="stat-roll">{{ s.heroStat }}</strong>
+                </div>
+                <span>{{ s.heroStatLabel }}</span>
+              </div>
+              <div class="team-copy">
+                <h3>{{ s.headline }}</h3>
+                <ul class="team-chips">
+                  @for (hl of s.highlights; track hl) {
+                    <li>✓ {{ hl }}</li>
+                  }
+                </ul>
+              </div>
+            </div>
+
+            <div class="team-contrast">
+              <div class="tc-box is-before">
+                <span class="tc-label">Before</span>
+                <p>{{ s.before }}</p>
+              </div>
+              <span class="tc-arrow" aria-hidden="true">→</span>
+              <div class="tc-box is-after">
+                <span class="tc-label">With DataCoffee</span>
+                <p>{{ s.after }}</p>
+              </div>
+            </div>
+
+            <div class="team-foot">
+              <div class="team-nav">
+                <button
+                  type="button"
+                  class="nav-btn"
+                  aria-label="Previous team"
+                  [disabled]="activeIndex() === 0"
+                  (click)="step(-1)"
+                >
+                  ‹
+                </button>
+                <span class="team-step">{{ activeIndex() + 1 }} / {{ slides.length }}</span>
+                <button
+                  type="button"
+                  class="nav-btn"
+                  aria-label="Next team"
+                  [disabled]="activeIndex() === slides.length - 1"
+                  (click)="step(1)"
+                >
+                  ›
+                </button>
+              </div>
+              <a class="text-link" routerLink="/demo" href="/demo">
+                See {{ s.name }} in a live demo <span aria-hidden="true">→</span>
+              </a>
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+</section>

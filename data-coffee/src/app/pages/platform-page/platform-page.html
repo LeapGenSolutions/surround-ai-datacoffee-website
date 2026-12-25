@@ -1,0 +1,44 @@
+<section class="plat-hero">
+  <div class="wrap">
+    <p class="eyebrow">DataCoffee Platform</p>
+    <h1>Infrastructure engineered for routing, customization, and token efficiency.</h1>
+    <p class="plat-intro">
+      DataCoffee combines a multi-provider AI gateway, dedicated Azure AI Foundry deployments, three-layer token optimization, and W3C/OpenTelemetry observability — ready for both engineering teams and business workspaces.
+    </p>
+    <div class="plat-actions">
+      <a class="button" routerLink="/demo" href="/demo">Schedule architecture walkthrough <span aria-hidden="true">↗</span></a>
+      <a class="text-link" routerLink="/developers" href="/developers">Explore APIs & MCP <span aria-hidden="true">→</span></a>
+    </div>
+  </div>
+</section>
+
+<app-gateway-visualizer mode="technical" />
+
+<section class="pillars-section">
+  <div class="wrap">
+    <div class="pillars-grid">
+      @for (pillar of pillars; track pillar.eyebrow) {
+        <article class="pillar-card enter">
+          <div class="pillar-top">
+            <p class="eyebrow">{{ pillar.eyebrow }}</p>
+            <div class="pillar-metric">
+              <small>{{ pillar.metricLabel }}</small>
+              <b>{{ pillar.metricValue }}</b>
+            </div>
+          </div>
+          <h2>{{ pillar.title }}</h2>
+          <p class="pillar-summary">{{ pillar.summary }}</p>
+          <ul class="pillar-bullets">
+            @for (b of pillar.bullets; track b) {
+              <li>{{ b }}</li>
+            }
+          </ul>
+        </article>
+      }
+    </div>
+  </div>
+</section>
+
+<app-cost-performance mode="technical" />
+<app-production-bento mode="technical" />
+<app-closing-cta />

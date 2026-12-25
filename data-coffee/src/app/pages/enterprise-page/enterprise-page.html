@@ -1,0 +1,66 @@
+<section class="ent-hero">
+  <div class="wrap">
+    <p class="eyebrow">Enterprise Infrastructure & Governance</p>
+    <h1>Deploy privately in Azure. Govern every model, document, and dollar.</h1>
+    <p class="ent-intro">
+      Run DataCoffee inside your own Azure subscription with Bicep Infrastructure-as-Code, Managed Identity RBAC, Key Vault secret custody, Presidio PII redaction, and full OpenTelemetry audit traces.
+    </p>
+    <div class="ent-actions">
+      <a class="button" routerLink="/demo" href="/demo">Talk to solutions engineering <span aria-hidden="true">↗</span></a>
+      <a class="text-link" routerLink="/platform" href="/platform">Inspect optimization layer <span aria-hidden="true">→</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="ent-stack">
+  <div class="wrap">
+    <app-section-header
+      eyebrow="All-Azure Reference Architecture"
+      heading="Five hardened layers from SSO to model execution."
+      intro="Adopt existing Azure resources with zero duplicates or deploy a full greenfield production stack with PITR, Zone Redundancy, and HA search replicas."
+    />
+
+    <ol class="stack-list enter">
+      @for (item of layers; track item.layer; let i = $index) {
+        <li class="stack-row">
+          <span class="stack-num">0{{ i + 1 }}</span>
+          <div>
+            <div class="stack-head">
+              <h3>{{ item.layer }}</h3>
+              <span class="stack-tech">{{ item.stack }}</span>
+            </div>
+            <p>{{ item.detail }}</p>
+          </div>
+        </li>
+      }
+    </ol>
+  </div>
+</section>
+
+<section class="ent-controls">
+  <div class="wrap">
+    <app-section-header
+      eyebrow="Security, Deployment & Spend Controls"
+      heading="Customizable down to every workspace and policy."
+      intro="Built for organizations that need both developer-grade inference infrastructure and strict operational control."
+    />
+
+    <div class="ctrl-grid">
+      @for (ctrl of controls; track ctrl.title) {
+        <article class="ctrl-card enter">
+          <p class="eyebrow">{{ ctrl.category }}</p>
+          <h3>{{ ctrl.title }}</h3>
+          <p class="ctrl-summary">{{ ctrl.summary }}</p>
+          <ul>
+            @for (it of ctrl.items; track it) {
+              <li>{{ it }}</li>
+            }
+          </ul>
+        </article>
+      }
+    </div>
+  </div>
+</section>
+
+<app-comparison-table mode="technical" />
+<app-closing-cta />

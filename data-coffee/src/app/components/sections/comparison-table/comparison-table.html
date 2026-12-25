@@ -1,0 +1,33 @@
+<section class="cmp-section" id="compare">
+  <div class="wrap">
+    <app-section-header
+      [eyebrow]="isBusiness() ? '' : 'Architecture Comparison'"
+      [heading]="isBusiness() ? 'How DataCoffee compares to routers, cloud hosts, and chat apps.' : 'Why teams choose DataCoffee over single-layer tools.'"
+    />
+
+    <div class="cmp-scroll enter">
+      <table class="cmp-table">
+        <thead>
+          <tr>
+            <th scope="col">{{ isBusiness() ? 'What Your Company Needs' : 'Capability' }}</th>
+            <th scope="col" class="col-dc">DataCoffee</th>
+            <th scope="col">{{ isBusiness() ? 'AI Routers' : 'Model Gateways' }}</th>
+            <th scope="col">{{ isBusiness() ? 'Cloud AI Hosts' : 'Inference Hosts' }}</th>
+            <th scope="col">{{ isBusiness() ? 'Consumer Chat Apps' : 'Chat Apps' }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (row of rows(); track row.capability) {
+            <tr [class.is-highlight]="row.highlight">
+              <th scope="row">{{ row.capability }}</th>
+              <td class="col-dc"><span class="dc-check" aria-hidden="true">✓</span> {{ row.datacoffee }}</td>
+              <td>{{ row.gatewayOnly }}</td>
+              <td>{{ row.inferenceOnly }}</td>
+              <td>{{ row.chatAppOnly }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>

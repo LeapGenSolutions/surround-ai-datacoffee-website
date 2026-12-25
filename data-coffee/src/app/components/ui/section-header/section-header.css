@@ -1,0 +1,36 @@
+.sec-head {
+  max-width: 740px;
+  margin-bottom: 36px;
+}
+
+.sec-head.is-center {
+  margin-inline: auto;
+  text-align: center;
+}
+
+.sec-head.is-center .section-heading,
+.sec-head.is-center .section-intro {
+  margin-inline: auto;
+}
+
+.sec-head.is-dark .eyebrow {
+  color: #d9a0d4;
+}
+
+.sec-head.is-dark .section-heading {
+  color: #ffffff;
+}
+
+.sec-head.is-dark .section-intro {
+  color: #c5bad0;
+}
+
+@media (max-width: 720px) {
+  .sec-head {
+    margin-bottom: 26px;
+  }
+
+  .sec-head .section-heading {
+    font-size: 32px;
+  }
+}

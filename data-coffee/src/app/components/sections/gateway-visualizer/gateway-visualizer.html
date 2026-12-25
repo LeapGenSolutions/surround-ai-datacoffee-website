@@ -1,0 +1,72 @@
+<section class="gw-section" [class.is-embedded]="embedded()" id="gateway">
+  <div [class.wrap]="!embedded()">
+    <div class="gw-head-row">
+      <app-section-header
+        [eyebrow]="isBusiness() ? '' : 'Request Pipeline'"
+        [heading]="isBusiness() ? 'See how every question stays fast, safe, and online.' : 'How the gateway optimizes, shields, and recovers every turn.'"
+      />
+      @if (isBusiness()) {
+        <a class="text-link gw-more" routerLink="/platform" href="/platform">
+          See technical details <span aria-hidden="true">→</span>
+        </a>
+      }
+    </div>
+
+    <div class="gw-shell enter">
+      <div class="gw-top">
+        <div class="gw-tabs" role="tablist" aria-label="Question scenarios">
+          @for (sc of scenarios; track sc.id) {
+            <button
+              type="button"
+              role="tab"
+              class="gw-tab"
+              [class.is-active]="activeId() === sc.id"
+              [attr.aria-selected]="activeId() === sc.id"
+              (click)="select(sc.id)"
+            >
+              {{ isBusiness() ? sc.tab : sc.techTab }}
+            </button>
+          }
+        </div>
+        <div class="gw-chips">
+          @for (chip of current().chips; track chip) {
+            <span>{{ chip }}</span>
+          }
+        </div>
+      </div>
+
+      @for (sc of [current()]; track sc.id) {
+        <div class="gw-body fade-in">
+          <h3 class="gw-headline">{{ sc.headline }}</h3>
+
+          <ol class="gw-steps" aria-label="Request flow steps">
+            @for (step of (isBusiness() ? sc.steps : sc.techSteps); track step.num; let last = $last) {
+              <li class="gw-step" [class.is-good]="step.state === 'good'" [class.is-warn]="step.state === 'warn'" [class.is-skipped]="step.state === 'skipped'">
+                <span class="step-num">{{ step.num }}</span>
+                <strong>{{ step.label }}</strong>
+                <small>{{ step.sub }}</small>
+              </li>
+              @if (!last) {
+                <li class="gw-arrow" [class.is-bypass]="sc.id === 'cache-hit' && step.num === '02'" aria-hidden="true">
+                  <span>→</span>
+                </li>
+              }
+            }
+          </ol>
+
+          <p class="gw-takeaway">{{ sc.takeaway }}</p>
+        </div>
+      }
+
+      @if (!isBusiness()) {
+        <div class="gw-tech-bar" aria-label="Technical telemetry">
+          <div><span>TTFT</span><b>{{ currentTech().telemetry.ttft }}</b></div>
+          <div><span>Tokens Sent</span><b>{{ currentTech().telemetry.tokensSent }}</b></div>
+          <div><span>Efficiency</span><b class="is-green">{{ currentTech().telemetry.tokenReduction }}</b></div>
+          <div><span>Provider</span><b>{{ currentTech().telemetry.providerUsed }}</b></div>
+          <div class="gw-trace"><span>W3C traceparent</span><code>{{ currentTech().telemetry.traceId }}</code></div>
+        </div>
+      }
+    </div>
+  </div>
+</section>
