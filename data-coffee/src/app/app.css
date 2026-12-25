@@ -186,7 +186,7 @@ h1 em { color: var(--green); font-style: normal; }
 .faq-item p { max-width: 640px; margin: -3px 36px 18px 0; color: var(--muted); font-size: 13px; }
 .demo { padding: 78px 0 84px; background: #eaf0e8; }
 .demo-grid { display: grid; grid-template-columns: .8fr 1.2fr; align-items: start; gap: 70px; }
-.demo-copy h2 { max-width: 440px; margin: 0; font-family: var(--font-display); font-size: 45px; font-weight: 600; line-height: 1.04; }
+.demo-copy h1 { max-width: 440px; margin: 0; font-family: var(--font-display); font-size: 45px; font-weight: 600; line-height: 1.04; }
 .demo-copy > p:not(.eyebrow) { max-width: 380px; margin: 15px 0 24px; color: var(--muted); font-size: 14px; }
 .demo-points { display: grid; gap: 11px; color: #45554b; font-size: 12px; }
 .demo-points span { display: flex; align-items: center; gap: 10px; }

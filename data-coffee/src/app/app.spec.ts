@@ -34,7 +34,8 @@ describe('App', () => {
     expect(compiled.querySelector('app-production-bento')).toBeTruthy();
     expect(compiled.querySelector('app-workspace-model')).toBeTruthy();
     expect(compiled.querySelector('app-how-it-works')).toBeTruthy();
-    expect(compiled.querySelector('app-usage-dashboard')).toBeTruthy();
+    expect(compiled.querySelector('app-product-tour')).toBeTruthy();
+    expect(compiled.querySelector('app-usage-dashboard')).toBeNull();
     expect(compiled.querySelector('app-stats-band')).toBeNull();
     expect(compiled.querySelector('app-gateway-visualizer')).toBeNull();
     expect(compiled.querySelector('app-comparison-table')).toBeNull();
