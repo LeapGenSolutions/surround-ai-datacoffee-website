@@ -54,6 +54,24 @@ describe('App', () => {
     expect(compiled.querySelector('app-site-footer')).toBe(footer);
   });
 
+  it('renders the sign-up form with its fields', async () => {
+    const fixture = TestBed.createComponent(App);
+    const router = TestBed.inject(Router);
+    await router.navigateByUrl('/signup');
+    fixture.detectChanges();
+    await fixture.whenStable();
+    const compiled = fixture.nativeElement as HTMLElement;
+
+    expect(compiled.querySelector('app-sign-up-page')).toBeTruthy();
+    expect(compiled.querySelector('#firstName')).toBeTruthy();
+    expect(compiled.querySelector('#lastName')).toBeTruthy();
+    expect(compiled.querySelector('#email')).toBeTruthy();
+    expect(compiled.querySelector('#company')).toBeTruthy();
+    expect(compiled.querySelector('#jobTitle')).toBeTruthy();
+    expect(compiled.querySelector('#department')).toBeTruthy();
+    expect(compiled.querySelector('#companySize')).toBeTruthy();
+  });
+
   it('renders the new Platform, Models, Developers, and Enterprise routes', async () => {
     const fixture = TestBed.createComponent(App);
     const router = TestBed.inject(Router);

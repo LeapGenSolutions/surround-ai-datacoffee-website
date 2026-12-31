@@ -1,6 +1,6 @@
 import { Component, ElementRef, signal, viewChild } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { PRODUCT_SIGN_IN_URL, PRODUCT_SIGN_UP_URL } from '../../../product-app';
+import { PRODUCT_SIGN_IN_URL } from '../../../product-app';
 
 @Component({
   imports: [RouterLink],
@@ -13,7 +13,7 @@ import { PRODUCT_SIGN_IN_URL, PRODUCT_SIGN_UP_URL } from '../../../product-app';
 })
 export class SiteHeader {
   protected readonly signInUrl = PRODUCT_SIGN_IN_URL;
-  protected readonly signUpUrl = PRODUCT_SIGN_UP_URL;
+  protected readonly signUpUrl = '/signup';
   protected readonly menuOpen = signal(false);
   private readonly productMenu = viewChild<ElementRef<HTMLDetailsElement>>('productMenu');
 

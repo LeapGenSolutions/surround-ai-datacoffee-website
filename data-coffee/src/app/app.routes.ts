@@ -56,7 +56,12 @@ export const routes: Routes = [
 	{
 		path: 'signup',
 		title: 'Sign Up | DataCoffee',
-		canActivate: [redirectTo(PRODUCT_SIGN_UP_URL)],
+		loadComponent: () => import('./pages/sign-up-page/sign-up-page').then((page) => page.SignUpPage),
+	},
+	{
+		path: 'signin',
+		title: 'Sign In | DataCoffee',
+		canActivate: [redirectTo(PRODUCT_SIGN_IN_URL)],
 		children: [],
 	},
 	{
