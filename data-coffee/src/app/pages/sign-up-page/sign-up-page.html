@@ -1,0 +1,126 @@
+<section class="signup">
+	<div class="wrap signup-grid">
+		<div class="signup-copy">
+			<p class="eyebrow">Create your account</p>
+			<h1>Start with your details.</h1>
+			<p class="signup-intro">Tell us about your team, then choose a password or continue with Microsoft or Google.</p>
+			<ul class="signup-benefits">
+				<li>Your details stay tied to your company's workspace</li>
+				<li>You can add teammates later</li>
+				<li>No credit card needed</li>
+			</ul>
+			<p class="signup-hint">Already have an account? <a routerLink="/signin">Sign in</a></p>
+		</div>
+
+		<div class="signup-card">
+			<div class="signup-steps" aria-label="Sign-up steps">
+				<span class="signup-step" [class.is-current]="step() === 'details'" [class.is-done]="step() === 'password'">1</span>
+				<span class="signup-step-line" [class.is-done]="step() === 'password'"></span>
+				<span class="signup-step" [class.is-current]="step() === 'password'">2</span>
+				<span class="signup-step-label">Details</span>
+				<span class="signup-step-label">Password</span>
+			</div>
+
+			@if (step() === 'details') {
+				<form (submit)="nextStep(); $event.preventDefault()" novalidate>
+					<div class="signup-form-grid">
+						<div class="field">
+							<label for="firstName">First name</label>
+							<input id="firstName" name="firstName" type="text" autocomplete="given-name" placeholder="Ada"
+								[value]="firstNameValue()" (input)="firstName.set($any($event.target).value)"
+								[class.is-invalid]="firstNameError()" [attr.aria-invalid]="firstNameError() ? 'true' : null" />
+							@if (firstNameError()) { <span class="field-error">{{ firstNameError() }}</span> }
+						</div>
+						<div class="field">
+							<label for="lastName">Last name</label>
+							<input id="lastName" name="lastName" type="text" autocomplete="family-name" placeholder="Lovelace"
+								[value]="lastNameValue()" (input)="lastName.set($any($event.target).value)"
+								[class.is-invalid]="lastNameError()" [attr.aria-invalid]="lastNameError() ? 'true' : null" />
+							@if (lastNameError()) { <span class="field-error">{{ lastNameError() }}</span> }
+						</div>
+						<div class="field field-wide">
+							<label for="email">Work email</label>
+							<input id="email" name="email" type="email" autocomplete="email" placeholder="you@company.com"
+								[value]="emailValue()" (input)="email.set($any($event.target).value)"
+								[class.is-invalid]="emailError()" [attr.aria-invalid]="emailError() ? 'true' : null" />
+							@if (emailError()) { <span class="field-error">{{ emailError() }}</span> }
+						</div>
+						<div class="field">
+							<label for="company">Company name</label>
+							<input id="company" name="company" type="text" autocomplete="organization" placeholder="Acme Inc."
+								[value]="companyValue()" (input)="company.set($any($event.target).value)"
+								[class.is-invalid]="companyError()" [attr.aria-invalid]="companyError() ? 'true' : null" />
+							@if (companyError()) { <span class="field-error">{{ companyError() }}</span> }
+						</div>
+						<div class="field">
+							<label for="jobTitle">Job title</label>
+							<input id="jobTitle" name="jobTitle" type="text" autocomplete="organization-title" placeholder="Product engineer"
+								[value]="jobTitleValue()" (input)="jobTitle.set($any($event.target).value)"
+								[class.is-invalid]="jobTitleError()" [attr.aria-invalid]="jobTitleError() ? 'true' : null" />
+							@if (jobTitleError()) { <span class="field-error">{{ jobTitleError() }}</span> }
+						</div>
+						<div class="field">
+							<label for="department">Department</label>
+							<select id="department" name="department" [value]="departmentValue()"
+								(change)="department.set($any($event.target).value)"
+								[class.is-invalid]="departmentError()" [attr.aria-invalid]="departmentError() ? 'true' : null">
+								<option value="" disabled>Choose your department</option>
+								@for (department of departments; track department) {
+									<option [value]="department">{{ department }}</option>
+								}
+							</select>
+							@if (departmentError()) { <span class="field-error">{{ departmentError() }}</span> }
+						</div>
+						<div class="field field-wide">
+							<label for="companySize">Company size <span class="optional">Optional</span></label>
+							<select id="companySize" name="companySize" [value]="companySizeValue()"
+								(change)="companySize.set($any($event.target).value)">
+								<option value="">Choose a size</option>
+								@for (size of companySizes; track size) {
+									<option [value]="size">{{ size }}</option>
+								}
+							</select>
+						</div>
+					</div>
+					<div class="signup-actions">
+						<button class="button" type="submit" [disabled]="!canContinue()">Continue <span aria-hidden="true">↗</span></button>
+					</div>
+				</form>
+			} @else {
+				<form (submit)="submit(); $event.preventDefault()" novalidate>
+					<p class="signup-step-heading">Set a password or use an existing sign-in method.</p>
+					<div class="field">
+						<label for="password">Password</label>
+						<input id="password" name="password" type="password" autocomplete="new-password" placeholder="At least 8 characters"
+							[value]="passwordValue()" (input)="password.set($any($event.target).value)"
+							[class.is-invalid]="passwordError()" [attr.aria-invalid]="passwordError() ? 'true' : null" />
+						<span class="field-hint">Use at least 8 characters.</span>
+						@if (passwordError()) { <span class="field-error">{{ passwordError() }}</span> }
+					</div>
+					<div class="field">
+						<label for="confirmPassword">Confirm password</label>
+						<input id="confirmPassword" name="confirmPassword" type="password" autocomplete="new-password" placeholder="Re-enter your password"
+							[value]="confirmPasswordValue()" (input)="confirmPassword.set($any($event.target).value)"
+							[class.is-invalid]="confirmPasswordError()" [attr.aria-invalid]="confirmPasswordError() ? 'true' : null" />
+						@if (confirmPasswordError()) { <span class="field-error">{{ confirmPasswordError() }}</span> }
+					</div>
+
+					<div class="signup-divider"><span>or</span></div>
+
+					<div class="signup-providers">
+						<button type="button" class="provider-button" (click)="auth.signInWith('microsoft')">Continue with Microsoft</button>
+						<button type="button" class="provider-button" (click)="auth.signInWith('google')">Continue with Google</button>
+					</div>
+
+					<div class="signup-actions">
+						<button class="button" type="submit" [disabled]="!canSubmit()">{{ submitting() ? 'Creating account...' : 'Create account' }}</button>
+						<button type="button" class="text-button" (click)="backToDetails()">Back</button>
+					</div>
+				</form>
+			}
+
+			@if (errorMessage()) { <div class="form-status is-error" role="alert">{{ errorMessage() }}</div> }
+			@if (notice()) { <div class="form-status" role="status">{{ notice() }}</div> }
+		</div>
+	</div>
+</section>

@@ -20,11 +20,11 @@
 			<a routerLink="/enterprise" href="/enterprise" (click)="closeMenu()">Enterprise</a>
 			<a href="https://www.leapgen.ai/" (click)="closeMenu()">Company</a>
 			<a class="nav-auth-link" [href]="signInUrl" (click)="closeMenu()">Sign In</a>
-			<a class="nav-auth-link nav-auth-signup" [href]="signUpUrl" (click)="closeMenu()">Sign Up</a>
+			<a class="nav-auth-link nav-auth-signup" routerLink="/signup" href="/signup" (click)="closeMenu()">Sign Up</a>
 		</nav>
 		<div class="nav-actions">
 			<a class="nav-signin" [href]="signInUrl">Sign In</a>
-			<a class="nav-signup" [href]="signUpUrl">Sign Up</a>
+			<a class="nav-signup" routerLink="/signup" href="/signup">Sign Up</a>
 			<a class="button demo-cta nav-cta" routerLink="/demo" href="/demo">Get a Demo <span aria-hidden="true">↗</span></a>
 		</div>
 		<button class="menu-toggle" type="button" aria-label="Toggle navigation" [attr.aria-expanded]="menuOpen()" aria-controls="primary-navigation" (click)="toggleMenu()"><span></span></button>
